@@ -1,0 +1,14 @@
+[
+  {
+    "service": "inventory-svc",
+    "deploy_id": "dep-11f0",
+    "text": "deploy dep-11f0 inventory-svc, adjust low stock warning copy",
+    "ts": "2026-08-14T02:01:00Z"
+  },
+  {
+    "service": "cart-svc",
+    "deploy_id": "dep-9d4c",
+    "text": "deploy dep-9d4c rollout of 9d4c1e8 to cart-svc production",
+    "ts": "2026-08-14T02:03:40Z"
+  }
+]

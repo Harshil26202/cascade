@@ -1,0 +1,296 @@
+[
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0507,
+    "fired_at": "2026-08-14T02:07:10Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3617,
+    "fired_at": "2026-08-14T02:07:10Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.6001,
+    "fired_at": "2026-08-14T02:07:10Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0504,
+    "fired_at": "2026-08-14T02:08:10Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3615,
+    "fired_at": "2026-08-14T02:08:10Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.5996,
+    "fired_at": "2026-08-14T02:08:10Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0502,
+    "fired_at": "2026-08-14T02:09:40Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3614,
+    "fired_at": "2026-08-14T02:09:40Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.5998,
+    "fired_at": "2026-08-14T02:09:40Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0507,
+    "fired_at": "2026-08-14T02:10:30Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3625,
+    "fired_at": "2026-08-14T02:10:30Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.6002,
+    "fired_at": "2026-08-14T02:10:30Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0509,
+    "fired_at": "2026-08-14T02:11:10Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.362,
+    "fired_at": "2026-08-14T02:11:10Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.5998,
+    "fired_at": "2026-08-14T02:11:10Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0504,
+    "fired_at": "2026-08-14T02:12:00Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3614,
+    "fired_at": "2026-08-14T02:12:00Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.5998,
+    "fired_at": "2026-08-14T02:12:00Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0501,
+    "fired_at": "2026-08-14T02:12:30Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3616,
+    "fired_at": "2026-08-14T02:12:30Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.5997,
+    "fired_at": "2026-08-14T02:12:30Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.05,
+    "fired_at": "2026-08-14T02:13:40Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3615,
+    "fired_at": "2026-08-14T02:13:40Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.6,
+    "fired_at": "2026-08-14T02:13:40Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0501,
+    "fired_at": "2026-08-14T02:14:20Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3616,
+    "fired_at": "2026-08-14T02:14:20Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.5995,
+    "fired_at": "2026-08-14T02:14:20Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.05,
+    "fired_at": "2026-08-14T02:15:10Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.362,
+    "fired_at": "2026-08-14T02:15:10Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.6002,
+    "fired_at": "2026-08-14T02:15:10Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0506,
+    "fired_at": "2026-08-14T02:16:20Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3625,
+    "fired_at": "2026-08-14T02:16:20Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.6001,
+    "fired_at": "2026-08-14T02:16:20Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0504,
+    "fired_at": "2026-08-14T02:17:20Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3627,
+    "fired_at": "2026-08-14T02:17:20Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.6005,
+    "fired_at": "2026-08-14T02:17:20Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0503,
+    "fired_at": "2026-08-14T02:18:00Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.361,
+    "fired_at": "2026-08-14T02:18:00Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.5995,
+    "fired_at": "2026-08-14T02:18:00Z"
+  },
+  {
+    "service": "checkout-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0499,
+    "fired_at": "2026-08-14T02:19:40Z"
+  },
+  {
+    "service": "order-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.3616,
+    "fired_at": "2026-08-14T02:19:40Z"
+  },
+  {
+    "service": "notification-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.5996,
+    "fired_at": "2026-08-14T02:19:40Z"
+  }
+]

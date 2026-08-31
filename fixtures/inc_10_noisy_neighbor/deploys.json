@@ -1,0 +1,8 @@
+[
+  {
+    "service": "search-svc",
+    "deploy_id": "dep-4400",
+    "text": "deploy dep-4400 search-svc, typo fix in synonym list, 40 minutes old and unrelated",
+    "ts": "2026-08-14T01:30:00Z"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-5ac7a8be-7bd4-4254-b088-d03d04a29180",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_2b9a0226-4f88-4526-aa79-0e9107c7d950",
+            "function": {
+              "arguments": "{\"level\":\"ERROR\",\"limit\":20,\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T01:50:00Z\",\"until_ts\":\"2026-08-14T02:20:00Z\"}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have alerts for edge-gateway, web-bff, catalog-svc at same time 02:09:10Z. Need to investigate blast radius. Likely upstream service causing downstream errors. Need dependency graph but too large. Could query specific parts. Let's query logs for catalog-svc around time."
+      }
+    }
+  ],
+  "created": 1788192336,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_60e4b492db",
+  "usage": {
+    "completion_tokens": 146,
+    "prompt_tokens": 1262,
+    "total_tokens": 1408,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 63,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.311973169,
+    "prompt_time": 0.071375603,
+    "completion_time": 0.314562182,
+    "total_time": 0.385937785
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c93a7bepjskssmftkfwjzv",
+    "seed": 192881439
+  }
+}

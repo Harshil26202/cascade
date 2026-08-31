@@ -1,0 +1,15 @@
+{
+  "root_service": "search-svc",
+  "fault_artifact": "deploy dep-2b7e (commit 2b7e5a0) on search-svc added an unbounded query tree cache, leaking memory until OOM restarts",
+  "abstain_expected": false,
+  "blast_radius": [
+    "catalog-svc",
+    "web-bff",
+    "edge-gateway"
+  ],
+  "notes": "Standard case with a slow onset. Error rate and latency ramp up over roughly 11 minutes rather than stepping instantly, so the first alert fires well after the causal deploy, unlike the step faults elsewhere in this corpus.\n",
+  "incident_id": "inc_03_memory_leak",
+  "title": "Slow memory leak in search-svc culminates in a restart storm",
+  "difficulty": "standard",
+  "t0_ts": "2026-08-14T02:04:00Z"
+}

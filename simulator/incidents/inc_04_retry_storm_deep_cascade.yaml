@@ -1,0 +1,39 @@
+id: inc_04_retry_storm_deep_cascade
+title: Payment gateway timeout raised, payment-svc goes slow not loud, three hops feel it
+seed: 404
+window_s: 1200
+t0_s: 480
+difficulty: hard_deep_cascade
+
+fault:
+  type: dependency_timeout_retry_storm
+  target: payment-svc
+  mode: step
+  error_rate_target: 0.01
+  latency_mult: 9.0
+
+evidence:
+  - kind: config_change
+    service: payment-svc
+    offset_s: -40
+    ref: cfg-77
+    text: "config change payment-svc external gateway timeout raised from 400ms to 4000ms"
+    is_cause: true
+
+decoys: []
+
+smoking_gun_log: "payment gateway call took 3800ms, within configured timeout of 4000ms, not counted as error"
+
+ground_truth:
+  root_service: payment-svc
+  fault_artifact: "config change cfg-77 on payment-svc raised its external gateway timeout from 400ms to 4000ms, so a slow gateway stopped fast failing and instead hung, and checkout-svc, web-bff, edge-gateway all timed out waiting on retries"
+  abstain_expected: false
+  blast_radius: [checkout-svc, web-bff, edge-gateway]
+  notes: >
+    Hard case, deep cascade. payment-svc's own error rate stays near baseline
+    since requests are slow, not failing, so it never crosses the error rate
+    alert threshold and alerts.json never mentions it. edge-gateway is the
+    loudest alerting service, three hops away from the actual origin. Finding
+    payment-svc requires querying raw latency metrics directly rather than
+    trusting alerts, and reading the config change diff rather than a deploy
+    log, since no deploy event exists for this incident.

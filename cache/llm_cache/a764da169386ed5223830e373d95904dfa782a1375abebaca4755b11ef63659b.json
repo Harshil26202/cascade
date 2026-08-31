@@ -1,0 +1,65 @@
+{
+  "id": "chatcmpl-83e90ada-aecb-4271-997d-f26588144f2e",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_f7823ede-152f-4b29-8677-be3875fec8b7",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:05:00Z\",\"until_ts\":\"2026-08-14T02:07:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to investigate origin. We have alerts for three services. Need metrics for each, maybe latency spikes. Also need deploys, config changes, commits around window. Also need traces to see where errors originate.\n\nWe have limited calls (5-7). Already used get_alerts (1), get_metric attempted but too large. We need to narrow further, maybe per minute bucket? The tool likely returns per bucket data; we can limit to fewer buckets? Not sure. Could add limit param? Not defined. Maybe we can specify a narrower time window like 2 minutes. Let's try metric for catalog-svc 02:05-02:07."
+      }
+    }
+  ],
+  "created": 1788192036,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e5b4e54fbb",
+  "usage": {
+    "completion_tokens": 188,
+    "prompt_tokens": 1485,
+    "total_tokens": 1673,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 134,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 1280,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.35829467,
+    "prompt_time": 0.380921737,
+    "completion_time": 0.54129596,
+    "total_time": 0.922217697
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8t499e5q89xmkdbp6f4qe",
+    "seed": 2096673108
+  }
+}

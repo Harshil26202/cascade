@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-9efe4e16-7cd9-45a0-a968-156fffab7325",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_1d4cebd5-7f27-4982-acba-9f9d22bd1917",
+            "function": {
+              "arguments": "{\"service\":\"web-bff\",\"since_ts\":\"2026-08-14T02:00:00Z\",\"until_ts\":\"2026-08-14T02:15:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have alerts for edge-gateway, web-bff, catalog-svc at same time 02:09:10Z. Need to get metrics for each to see latency/error spikes. Also get config changes and commits. Let's fetch metrics for web-bff and catalog-svc around same window."
+      }
+    }
+  ],
+  "created": 1788192260,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_0adba2bb92",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 1406,
+    "total_tokens": 1524,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 61,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.307719514,
+    "prompt_time": 0.068475179,
+    "completion_time": 0.248054756,
+    "total_time": 0.316529935
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c90zcre8wrb1kkdgy30nhq",
+    "seed": 1054630785
+  }
+}

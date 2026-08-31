@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "n_incidents": 10,
+    "top1_accuracy": 0.3,
+    "top3_accuracy": 0.3,
+    "mrr": 0.3,
+    "overconfidence_rate": 0.7,
+    "underconfidence_rate": 0.0
+  },
+  "rows": [
+    {
+      "incident_id": "inc_01_bad_deploy",
+      "difficulty": "standard",
+      "expected_abstain": false,
+      "expected_root": "catalog-svc",
+      "predicted": "edge-gateway",
+      "abstained": false,
+      "correct_top1": false,
+      "correct_top3": false,
+      "reciprocal_rank": 0.0,
+      "overconfident": true,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_02_config_change_red_herring",
+      "difficulty": "hard_red_herring",
+      "expected_abstain": false,
+      "expected_root": "auth-svc",
+      "predicted": "edge-gateway",
+      "abstained": false,
+      "correct_top1": false,
+      "correct_top3": false,
+      "reciprocal_rank": 0.0,
+      "overconfident": true,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_03_memory_leak",
+      "difficulty": "standard",
+      "expected_abstain": false,
+      "expected_root": "search-svc",
+      "predicted": "search-svc",
+      "abstained": false,
+      "correct_top1": true,
+      "correct_top3": true,
+      "reciprocal_rank": 1.0,
+      "overconfident": false,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_04_retry_storm_deep_cascade",
+      "difficulty": "hard_deep_cascade",
+      "expected_abstain": false,
+      "expected_root": "payment-svc",
+      "predicted": "edge-gateway",
+      "abstained": false,
+      "correct_top1": false,
+      "correct_top3": false,
+      "reciprocal_rank": 0.0,
+      "overconfident": true,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_05_db_pool_exhaustion",
+      "difficulty": "standard",
+      "expected_abstain": false,
+      "expected_root": "cart-svc",
+      "predicted": "cart-svc",
+      "abstained": false,
+      "correct_top1": true,
+      "correct_top3": true,
+      "reciprocal_rank": 1.0,
+      "overconfident": false,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_06_cache_stampede",
+      "difficulty": "standard",
+      "expected_abstain": false,
+      "expected_root": "inventory-svc",
+      "predicted": "edge-gateway",
+      "abstained": false,
+      "correct_top1": false,
+      "correct_top3": false,
+      "reciprocal_rank": 0.0,
+      "overconfident": true,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_07_cert_expiry",
+      "difficulty": "hard_no_change_evidence",
+      "expected_abstain": false,
+      "expected_root": "checkout-svc",
+      "predicted": "edge-gateway",
+      "abstained": false,
+      "correct_top1": false,
+      "correct_top3": false,
+      "reciprocal_rank": 0.0,
+      "overconfident": true,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_08_dns_failure",
+      "difficulty": "standard",
+      "expected_abstain": false,
+      "expected_root": "notification-svc",
+      "predicted": "edge-gateway",
+      "abstained": false,
+      "correct_top1": false,
+      "correct_top3": false,
+      "reciprocal_rank": 0.0,
+      "overconfident": true,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_09_poison_queue_message",
+      "difficulty": "standard",
+      "expected_abstain": false,
+      "expected_root": "order-svc",
+      "predicted": "edge-gateway",
+      "abstained": false,
+      "correct_top1": false,
+      "correct_top3": false,
+      "reciprocal_rank": 0.0,
+      "overconfident": true,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_10_noisy_neighbor",
+      "difficulty": "hard_underdetermined",
+      "expected_abstain": true,
+      "expected_root": null,
+      "predicted": null,
+      "abstained": true,
+      "correct_top1": true,
+      "correct_top3": true,
+      "reciprocal_rank": 1.0,
+      "overconfident": false,
+      "underconfident": false
+    }
+  ]
+}

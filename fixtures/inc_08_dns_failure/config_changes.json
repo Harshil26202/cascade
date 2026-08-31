@@ -1,0 +1,8 @@
+[
+  {
+    "service": "notification-svc",
+    "change_id": "cfg-90",
+    "text": "config change notification-svc mail relay hostname repointed to relay2.internal",
+    "ts": "2026-08-14T02:06:10Z"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7Clz5qxNGAaCKZHqO3nXaspD1KW",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"blast_radius\": [\n    \"edge-gateway\",\n    \"web-bff\",\n    \"auth-svc\",\n    \"catalog-svc\",\n    \"cart-svc\",\n    \"checkout-svc\",\n    \"search-svc\"\n  ],\n  \"suspected_origin_candidates\": [\n    \"search-svc\",\n    \"catalog-svc\",\n    \"web-bff\"\n  ],\n  \"reasoning\": \"search-svc is the most plausible upstream origin because it is a direct dependency of the disproportionately affected catalog-svc, whose error rate reached 52%, while catalog then propagates failures into web-bff and edge-gateway. catalog-svc itself is the next strongest candidate because it has the highest alerting error rate and may be failing independently. web-bff is also worth investigating as a possible aggregation or propagation point, but the matching downstream alerts and much higher catalog error rate make it less likely to be the root cause. The other services in the blast radius are direct dependencies of alerting services but have no alerts themselves.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986307,
+  "model": "gpt-5.6-luna",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 489,
+    "prompt_tokens": 1295,
+    "total_tokens": 1784,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 266,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 1292,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

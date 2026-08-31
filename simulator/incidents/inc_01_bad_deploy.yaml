@@ -1,0 +1,45 @@
+id: inc_01_bad_deploy
+title: Deploy ships a null pointer in catalog-svc price formatting
+seed: 101
+window_s: 1200
+t0_s: 540
+difficulty: standard
+
+fault:
+  type: bad_deploy
+  target: catalog-svc
+  mode: step
+  error_rate_target: 0.52
+  latency_mult: 2.2
+
+evidence:
+  - kind: commit
+    service: catalog-svc
+    offset_s: -720
+    ref: 4f1a9c2
+    text: "feat(catalog) add discount badge, read promo.price without null check"
+    is_cause: true
+  - kind: deploy
+    service: catalog-svc
+    offset_s: -25
+    ref: dep-7a31
+    text: "deploy dep-7a31 rollout of 4f1a9c2 to catalog-svc production, canary skipped"
+    is_cause: true
+
+decoys:
+  - kind: deploy
+    service: search-svc
+    offset_s: -300
+    ref: dep-b81a
+    text: "deploy dep-b81a update search relevance weights, no functional change"
+
+smoking_gun_log: "TypeError: cannot read price of undefined at formatDiscountBadge (promo.price null)"
+
+ground_truth:
+  root_service: catalog-svc
+  fault_artifact: "deploy dep-7a31 (commit 4f1a9c2) on catalog-svc dereferences promo.price without a null check"
+  abstain_expected: false
+  blast_radius: [web-bff, edge-gateway]
+  notes: >
+    Standard case. catalog-svc alerts loudly and its own deploy is the closest
+    preceding change with a matching stack trace in the logs.

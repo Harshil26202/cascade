@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-64967220-77fa-46bd-9da8-360814554138",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_b4aec1d7-a17b-4683-84fc-756e2f2a4f7e",
+            "function": {
+              "arguments": "{\"level\":\"ERROR\",\"limit\":20,\"service\":\"edge-gateway\",\"since_ts\":\"2026-08-14T02:08:00Z\",\"until_ts\":\"2026-08-14T02:08:20Z\"}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have metric showing error_rate 0.98 around that time, latency high, rps ~400 (not drop but stable). The hypothesis: \"A sudden surge in errors occurred around 02:08:10, causing the error_rate_breach alert for edge-gateway.\" Evidence: metric confirms high error rate, alert fired at 02:08:10. Need specific log evidence of errors at that time. We have logs from 02:07:52-53 showing errors. Need logs around 02:08:10. Let's query logs for that window."
+      }
+    }
+  ],
+  "created": 1788193713,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_0708ac49a5",
+  "usage": {
+    "completion_tokens": 180,
+    "prompt_tokens": 2038,
+    "total_tokens": 2218,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 118,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.307810538,
+    "prompt_time": 0.107485279,
+    "completion_time": 0.382607699,
+    "total_time": 0.490092978
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1cadb10egpapx8253hr35h2",
+    "seed": 1917216682
+  }
+}

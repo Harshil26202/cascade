@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-02c24a06-27a8-4c25-9171-c6c7cba25541",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_2dbc3100-89e3-4ea1-a1f2-a5c336216ef3",
+            "function": {
+              "arguments": "{\"service\":\"search-svc\",\"since_ts\":\"2026-08-14T02:04:00Z\",\"until_ts\":\"2026-08-14T02:10:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to produce hypotheses. We have evidence: alerts for edge-gateway, web-bff, catalog-svc. Deploy events: search-svc deploy at 02:04, catalog-svc deploy at 02:08:35 (canary skipped). Metrics show catalog-svc error rate spiking at 02:09, after its deploy at 02:08:35. So likely cause is the catalog-svc deploy causing error spike. Need falsification query: get_metric for catalog-svc around that time should show high error rate. Already have that. Also need to check if search-svc had issues? We haven't fetched its metrics. Could be upstream causing catalog errors. Let's fetch search-svc metric narrow around 02:04-02:10."
+      }
+    }
+  ],
+  "created": 1788192119,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_8655ddce88",
+  "usage": {
+    "completion_tokens": 212,
+    "prompt_tokens": 3783,
+    "total_tokens": 3995,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 158,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.365783681,
+    "prompt_time": 0.475807796,
+    "completion_time": 0.446372117,
+    "total_time": 0.922179913
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8wnvyetdbrevh5vrnvnb4",
+    "seed": 813751884
+  }
+}

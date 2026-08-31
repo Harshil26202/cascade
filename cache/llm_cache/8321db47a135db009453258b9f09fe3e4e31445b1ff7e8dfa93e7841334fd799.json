@@ -1,0 +1,71 @@
+{
+  "id": "chatcmpl-EI7GnigLepgNTnjqBSlBJMZh1mTYJ",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_QiaWVoyKHbyc8I0IEWgLEQNV",
+            "function": {
+              "arguments": "{\"service\": \"auth-svc\", \"since_ts\": \"2026-08-14 01:50:00\", \"until_ts\": \"2026-08-14 02:35:00\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_gqU1iCIcIfRVWVyzG1qGaAfD",
+            "function": {
+              "arguments": "{\"service\": \"auth-svc\", \"level\": \"ERROR\", \"since_ts\": \"2026-08-14 02:05:00\", \"until_ts\": \"2026-08-14 02:35:00\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_o0sKVw32CBHujuIA814EOif8",
+            "function": {
+              "arguments": "{}",
+              "name": "get_dep_graph"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986557,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 136,
+    "prompt_tokens": 1991,
+    "total_tokens": 2127,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 1988,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

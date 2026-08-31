@@ -1,0 +1,65 @@
+{
+  "id": "chatcmpl-5ba46f8b-5368-4d2a-ac04-d7e6d2b08d99",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_6d2c9ac9-b98c-4f43-a4e6-370ec5752910",
+            "function": {
+              "arguments": "{\"since_ts\":\"2026-08-14T01:50:00Z\",\"until_ts\":\"2026-08-14T02:20:00Z\"}",
+              "name": "get_config_changes"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "The tool says rows empty but note says \"all too large to display, narrow your query\". Possibly need to limit? There's no limit param. Maybe need to specify service? Already did. Could be that config changes are not stored per service? Might need to query without service filter. Let's try without service."
+      }
+    }
+  ],
+  "created": 1788192658,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c15aa9c1b7",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1038,
+    "total_tokens": 1153,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 63,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 512,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.158698276,
+    "prompt_time": 0.033372925,
+    "completion_time": 0.309290853,
+    "total_time": 0.342663778
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c9d44demxrpqdtn8xzw3g0",
+    "seed": 583795063
+  }
+}

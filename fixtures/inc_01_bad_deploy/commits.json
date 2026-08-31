@@ -1,0 +1,8 @@
+[
+  {
+    "service": "catalog-svc",
+    "sha": "4f1a9c2",
+    "text": "feat(catalog) add discount badge, read promo.price without null check",
+    "ts": "2026-08-14T01:57:00Z"
+  }
+]

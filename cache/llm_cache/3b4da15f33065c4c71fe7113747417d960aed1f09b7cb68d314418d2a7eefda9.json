@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7Kh5tQqcTLOKAwcwsyxEtq1nyNs",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"predicted_service\":\"search-svc\",\"abstained\":false,\"reasoning\":\"search-svc is the most likely root cause: it is the first alerted service (02:04:50Z) and repeatedly emits the only explicit primary failure signature, \\\"OutOfMemoryError: query tree cache size 4200000 entries, heap exhausted, forcing restart.\\\" Its resulting resets/timeouts and 5xx responses plausibly trigger circuit breakers and propagated errors in catalog-svc, edge-gateway, and the other services; the remaining log messages are predominantly downstream timeout, connection-reset, retry, or circuit-breaker symptoms.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986799,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 133,
+    "prompt_tokens": 8187,
+    "total_tokens": 8320,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 8184,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

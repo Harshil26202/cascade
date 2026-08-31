@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-4ad8fe09-84fd-4a85-a42e-677dc70c9a41",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_bd9cdb88-e885-490e-a475-fad3432fe85a",
+            "function": {
+              "arguments": "{}",
+              "name": "get_deploys"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have alerts for edge-gateway and web-bff error_rate_breach at 2026-08-14T02:08:10Z with observed_error_rate 0.98 (that's huge). But metric snapshots we saw show low error rates ~0.005. Likely metrics are aggregated per minute, maybe the breach is momentary spike. Need to see logs for those services around that time. Also need to see deploys/config changes/commits around that window. Let's fetch deploys."
+      }
+    }
+  ],
+  "created": 1788193630,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_19b184c447",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 2401,
+    "total_tokens": 2521,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 104,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.36122268,
+    "prompt_time": 0.12498262,
+    "completion_time": 0.255571925,
+    "total_time": 0.380554545
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1caasqzeexradjyckf2f7r0",
+    "seed": 122896801
+  }
+}

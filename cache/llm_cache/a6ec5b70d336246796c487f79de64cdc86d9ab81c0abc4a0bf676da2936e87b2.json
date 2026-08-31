@@ -1,0 +1,55 @@
+{
+  "id": "chatcmpl-EI7FMeGYYNZCYkuZ8EKdERCbs8QYN",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_K46GJ79HRxXkjgtKd9uq2vcG",
+            "function": {
+              "arguments": "{\"service\":\"search-svc\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986468,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 19,
+    "prompt_tokens": 775,
+    "total_tokens": 794,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

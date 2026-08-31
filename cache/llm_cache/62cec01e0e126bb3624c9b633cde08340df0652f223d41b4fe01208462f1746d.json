@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-5586a8f5-2225-4f3e-9b11-4dd819059e3c",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_0b4d1d56-9f51-4264-baa8-5db4990290aa",
+            "function": {
+              "arguments": "{\"level\":\"ERROR\",\"limit\":20,\"service\":\"edge-gateway\",\"since_ts\":\"2026-08-14T02:00:00Z\",\"until_ts\":\"2026-08-14T02:10:00Z\"}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have error logs at 02:00:03-02:00:05, showing circuit breaker open, 5xx errors. That's evidence supporting spike. Need to see if downstream services also have high error rates. Could query logs for catalog-svc and edge-gateway in same window. Let's query edge-gateway errors."
+      }
+    }
+  ],
+  "created": 1788192511,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_854fa9be4c",
+  "usage": {
+    "completion_tokens": 135,
+    "prompt_tokens": 1385,
+    "total_tokens": 1520,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 68,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.38137344,
+    "prompt_time": 0.095346533,
+    "completion_time": 0.288253228,
+    "total_time": 0.383599761
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c98md4edzty1zkm8z6t5f0",
+    "seed": 679198332
+  }
+}

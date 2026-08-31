@@ -1,0 +1,16 @@
+{
+  "root_service": "inventory-svc",
+  "fault_artifact": "config change cfg-33 on inventory-svc aligned cache ttl to a fixed clock boundary, so every key expired simultaneously and every request stampeded to inventory-db",
+  "abstain_expected": false,
+  "blast_radius": [
+    "cart-svc",
+    "checkout-svc",
+    "web-bff",
+    "edge-gateway"
+  ],
+  "notes": "Standard case. The config change lands 30 seconds before the alert and the log line naming a synchronized expiry window is the clearest single signal.\n",
+  "incident_id": "inc_06_cache_stampede",
+  "title": "Synchronized cache expiry causes a thundering herd on inventory-svc",
+  "difficulty": "standard",
+  "t0_ts": "2026-08-14T02:12:00Z"
+}

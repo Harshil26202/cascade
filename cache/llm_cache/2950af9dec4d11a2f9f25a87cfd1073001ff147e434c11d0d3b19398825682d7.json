@@ -1,0 +1,87 @@
+{
+  "id": "chatcmpl-EI7M3FvEUPvTl3K13mPsrqdHPggzs",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_f2p05t612fRu8EdY12ZDl44O",
+            "function": {
+              "arguments": "{}",
+              "name": "get_deploys"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_wnwSAKxX2V2CRYr3jjW09zut",
+            "function": {
+              "arguments": "{}",
+              "name": "get_commits"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_gxmRmV2G7MmFGwakoxcU3z89",
+            "function": {
+              "arguments": "{\"service\": \"catalog-svc\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:15:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_mS2dcdLRZWRmrzfGY1HQoTzv",
+            "function": {
+              "arguments": "{\"service\": \"web-bff\", \"level\": \"ERROR\", \"since_ts\": \"2026-08-14T02:09:00Z\", \"until_ts\": \"2026-08-14T02:11:00Z\", \"limit\": 20}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_d78uctttVjAmyH9DohEWYUau",
+            "function": {
+              "arguments": "{\"service\": \"edge-gateway\", \"level\": \"ERROR\", \"since_ts\": \"2026-08-14T02:09:00Z\", \"until_ts\": \"2026-08-14T02:11:00Z\", \"limit\": 20}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986883,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 210,
+    "prompt_tokens": 3796,
+    "total_tokens": 4006,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 3793,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

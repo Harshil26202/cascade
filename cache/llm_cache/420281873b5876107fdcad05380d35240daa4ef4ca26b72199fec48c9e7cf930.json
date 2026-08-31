@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7K3qSRuppQh1s9Z1QJX9p2G2nQD",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h2\",\"verdict\":\"insufficient_evidence\",\"evidence\":[{\"type\":\"trace\",\"service\":\"checkout-svc\",\"ts\":\"2026-08-14 02:08:15\",\"span_id\":\"sp-bf16a2a5\",\"trace_id\":\"trc-fa7316cdea1d\",\"duration_ms\":1150,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"payment-svc\",\"ts\":\"2026-08-14 02:08:15\",\"span_id\":\"sp-77a28b88\",\"trace_id\":\"trc-fa7316cdea1d\",\"duration_ms\":3600,\"status\":\"error\"},{\"type\":\"trace\",\"service\":\"auth-svc\",\"ts\":\"2026-08-14 02:08:15\",\"span_id\":\"sp-02d7859d\",\"trace_id\":\"trc-fa7316cdea1d\",\"duration_ms\":18,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14 02:08:15\",\"span_id\":\"sp-0a865b20\",\"trace_id\":\"trc-fa7316cdea1d\",\"duration_ms\":80,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"cart-svc\",\"ts\":\"2026-08-14 02:08:15\",\"span_id\":\"sp-ce3c5a1a\",\"trace_id\":\"trc-fa7316cdea1d\",\"duration_ms\":70,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"order-svc\",\"ts\":\"2026-08-14 02:08:15\",\"span_id\":\"sp-796cb250\",\"trace_id\":\"trc-fa7316cdea1d\",\"duration_ms\":55,\"status\":\"ok\"},{\"type\":\"metric\",\"service\":\"checkout-svc\",\"ts\":\"2026-08-14 02:07:50\",\"latency_p50_ms\":190.0,\"latency_p99_ms\":660.0},{\"type\":\"metric\",\"service\":\"checkout-svc\",\"ts\":\"2026-08-14 02:08:00\",\"latency_p50_ms\":1150.0,\"latency_p99_ms\":3860.0},{\"type\":\"config_change\",\"service\":\"payment-svc\",\"ts\":\"2026-08-14T02:07:20Z\",\"ref\":\"cfg-77\",\"message\":\"config change payment-svc external gateway timeout raised from 400ms to 4000ms\"}],\"explanation\":\"The retrieved trace and metrics support the observed timing: checkout latency stepped from 190/660 ms to 1150/3860 ms at 02:08, and the sampled checkout span was 1150 ms while its only failing dependency was a 3600-ms payment span; the other listed dependencies were healthy. The payment timeout was raised from 400 ms to 4000 ms shortly beforehand, consistent with newly tolerated slow payment calls. However, the retrieved evidence does not demonstrate actual checkout retry attempts, checkout queueing, or web-bff resource exhaustion/contribution; configured retry settings alone do not establish that they occurred. Therefore the full causal claim cannot yet survive.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986759,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 868,
+    "prompt_tokens": 6651,
+    "total_tokens": 7519,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 202,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 6648,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

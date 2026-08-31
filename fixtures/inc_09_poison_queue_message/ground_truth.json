@@ -1,0 +1,14 @@
+{
+  "root_service": "order-svc",
+  "fault_artifact": "deploy dep-e29a on order-svc shipped a new order schema field that its own consumer cannot deserialize, crash looping on every message produced after the deploy",
+  "abstain_expected": false,
+  "blast_radius": [
+    "notification-svc",
+    "checkout-svc"
+  ],
+  "notes": "Standard case. The causal deploy lands 35 seconds before the alert and the deserialization error names the exact field, making this the easiest incident in the corpus once the agent reads past the alert noise into the actual log message.\n",
+  "incident_id": "inc_09_poison_queue_message",
+  "title": "A malformed order message crash loops the order-svc consumer",
+  "difficulty": "standard",
+  "t0_ts": "2026-08-14T02:09:00Z"
+}

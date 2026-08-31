@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-d3e67423-cbad-418d-8ed8-dae34667a1c6",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_2ed58f73-0b8d-42fc-b2a2-86cf1e8c6494",
+            "function": {
+              "arguments": "{}",
+              "name": "get_alerts"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We see error_rate spikes at 02:09:00 and 02:09:10 to ~0.52, well above threshold. This is after 02:08:35 deployment. Need to see if circuit breaker opened and propagated errors to web-bff and edge-gateway. But hypothesis claims surge of 5xx errors propagated causing alerts. We have metric evidence for catalog-svc error_rate spike. Need to confirm alerts triggered at that time. Could query alerts list."
+      }
+    }
+  ],
+  "created": 1788192419,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_5d041d5b40",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1560,
+    "total_tokens": 1677,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 99,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.162009094,
+    "prompt_time": 0.065903344,
+    "completion_time": 0.24696111,
+    "total_time": 0.312864454
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c95vc4et79a74e55n18v59",
+    "seed": 1876218683
+  }
+}

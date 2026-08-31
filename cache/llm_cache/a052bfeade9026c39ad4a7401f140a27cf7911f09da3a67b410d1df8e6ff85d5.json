@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7HMaSLAdg4j0K4S2A6fn5AdiRI6",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h2\",\"verdict\":\"survive\",\"evidence\":[{\"type\":\"trace\",\"service\":\"pricing-svc\",\"ts\":\"2026-08-14 02:10:15\",\"trace_id\":\"trc-989831b854b0\",\"span_id\":\"sp-433c8b01\",\"parent_span_id\":\"sp-2b968190\",\"status\":\"error\",\"duration_ms\":360},{\"type\":\"trace\",\"service\":\"inventory-svc\",\"ts\":\"2026-08-14 02:10:15\",\"trace_id\":\"trc-989831b854b0\",\"span_id\":\"sp-51d14510\",\"parent_span_id\":\"sp-2b968190\",\"status\":\"ok\",\"duration_ms\":30},{\"type\":\"metric\",\"service\":\"pricing-svc\",\"ts\":\"2026-08-14 02:10:00\",\"latency_p50_ms\":88.0,\"latency_p99_ms\":360.0,\"error_rate\":0.1805,\"rps\":154.8},{\"type\":\"metric\",\"service\":\"pricing-svc\",\"ts\":\"2026-08-14 02:09:50\",\"latency_p50_ms\":22.0,\"latency_p99_ms\":90.0,\"error_rate\":0.0009,\"rps\":259.5}],\"explanation\":\"The falsification trace directly shows an errored pricing-svc span beneath cart-svc at 02:10:15 while the sibling inventory-svc span succeeds in 30 ms. Independent service metrics corroborate an abrupt pricing-svc degradation beginning at 02:10:00: error rate rose from 0.09% at 02:09:50 to 18.05%, p99 latency rose from 90 ms to 360 ms, and throughput fell materially. This supports pricing-svc independently failing on the cart call path and plausibly contributing upstream errors. The retrieved evidence does not identify the specific failure modes as timeouts, resets, 5xxs, or circuit-breaker events, but it does satisfy the stated trace-based survival condition.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986592,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 701,
+    "prompt_tokens": 7912,
+    "total_tokens": 8613,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 257,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 7909,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

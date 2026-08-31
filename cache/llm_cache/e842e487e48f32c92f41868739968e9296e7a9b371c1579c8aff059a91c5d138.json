@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-6ae80003-9835-44aa-98f3-e853b4136719",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"id\": \"h1\",\n  \"verdict\": \"killed\",\n  \"evidence\": [\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:08:50.829000Z\",\n      \"request_id\": \"req-1423f13b3f\",\n      \"message\": \"circuit breaker open, failing fast\"\n    },\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:08:55.531000Z\",\n      \"request_id\": \"req-5c8cbf513a\",\n      \"message\": \"circuit breaker open, failing fast\"\n    },\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:09:07.246000Z\",\n      \"request_id\": \"req-dc65af3106\",\n      \"message\": \"circuit breaker open, failing fast\"\n    },\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:09:10.650000Z\",\n      \"request_id\": \"req-18de2e8cd7\",\n      \"message\": \"circuit breaker open, failing fast\"\n    }\n  ],\n  \"explanation\": \"A deployment to catalog-svc at 02:08:35 was followed by a sharp rise in error rate (0.52) and latency, and the service began emitting circuit\u2011breaker\u2011open errors, indicating the service was effectively killed (circuit breaker opened) shortly after the deploy.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning": "We need to produce JSON with id \"h1\", verdict, evidence array, explanation. Based on evidence, we have a deployment at 02:08:35 for catalog-svc, then metrics show spike at 02:09:00: latency p50 jumps to 122ms, p99 to 488ms, error_rate spikes to 0.5197, rps drops. Logs show circuit breaker open errors from 02:08:50 onward. So incident is due to deployment causing failures, leading to circuit breaker. Verdict likely \"killed\" meaning the service was killed? The prompt likely about whether the incident caused service to be killed? The shape: verdict survive/killed/insufficient_evidence. Probably \"killed\" meaning the service was killed (circuit breaker). But maybe \"survive\" meaning the service survived? The incident: circuit breaker opened, failing fast, high error rate. That suggests service failure. The question: \"Respond with a JSON object matching this shape.\" Not clear what verdict means. Probably they ask if the incident caused the service to be killed (i.e., service down). The evidence shows service degraded, but not necessarily killed. Could be \"killed\". I'd choose \"killed\". Provide evidence logs. Provide explanation.\n\nLet's craft evidence entries: each log row. Provide type \"log\", service \"catalog-svc\", ts, request_id, message. Use the four logs.\n\nReturn JSON."
+      }
+    }
+  ],
+  "created": 1788192639,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_6dedd2be22",
+  "usage": {
+    "completion_tokens": 679,
+    "prompt_tokens": 1509,
+    "total_tokens": 2188,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 296,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.159046322,
+    "prompt_time": 0.075438845,
+    "completion_time": 1.425380398,
+    "total_time": 1.500819243
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c9ch3gehc8s0fgbpnsmdcg",
+    "seed": 1486389412
+  }
+}

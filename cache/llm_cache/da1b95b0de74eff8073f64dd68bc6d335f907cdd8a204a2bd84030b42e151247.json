@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-5633f3a8-8d90-4843-98e2-1bc4476e7b01",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"id\": \"h1\",\n  \"verdict\": \"insufficient_evidence\",\n  \"evidence\": [],\n  \"explanation\": \"The investigation only returned deployment records for unrelated services (search-svc and catalog-svc) and no configuration changes or log entries for edge-gateway in the specified time window, so there is insufficient evidence to determine whether the edge-gateway survived or was killed.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning": "We need to produce JSON with id \"h1\", verdict, evidence array, explanation. We have evidence from get_deploys: two rows. They are not logs but deploy records. The evidence type should be \"log\"? The shape says evidence items have fields type, service, ts, request_id, message. But we only have deploy info: service, deploy_id, text, ts. Not matching. We could still include as evidence with type \"deploy\"? But spec says must be something you actually retrieved above. The shape expects those fields, but we can adapt? The instruction: \"Respond with a JSON object matching this shape.\" The shape includes evidence items with those fields. But we don't have request_id or message. Could we fabricate? No, must be actual retrieved. So maybe we cannot provide proper evidence, leading to insufficient_evidence verdict.\n\nThus verdict: insufficient_evidence, evidence empty array, explanation that no logs found.\n\nReturn JSON accordingly."
+      }
+    }
+  ],
+  "created": 1788192666,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9241e9962b",
+  "usage": {
+    "completion_tokens": 289,
+    "prompt_tokens": 574,
+    "total_tokens": 863,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 195,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.66611817,
+    "prompt_time": 0.039139917,
+    "completion_time": 0.602416633,
+    "total_time": 0.64155655
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c9db84e6ss6vp97zst7hm1",
+    "seed": 2090339349
+  }
+}

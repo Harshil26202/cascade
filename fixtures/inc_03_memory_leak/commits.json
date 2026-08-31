@@ -1,0 +1,8 @@
+[
+  {
+    "service": "search-svc",
+    "sha": "2b7e5a0",
+    "text": "perf(search) cache parsed query trees, drop cache never evicts entries",
+    "ts": "2026-08-14T01:46:00Z"
+  }
+]

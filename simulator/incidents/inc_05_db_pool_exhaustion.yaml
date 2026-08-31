@@ -1,0 +1,49 @@
+id: inc_05_db_pool_exhaustion
+title: Unindexed query exhausts the cart-svc database connection pool
+seed: 505
+window_s: 1200
+t0_s: 660
+difficulty: standard
+
+fault:
+  type: db_pool_exhaustion
+  target: cart-svc
+  mode: ramp
+  ramp_s: 180
+  error_rate_target: 0.48
+  latency_mult: 4.5
+
+evidence:
+  - kind: commit
+    service: cart-svc
+    offset_s: -500
+    ref: 9d4c1e8
+    text: "feat(cart) add saved-for-later count, query cart_items without index on user_id"
+    is_cause: true
+  - kind: deploy
+    service: cart-svc
+    offset_s: -440
+    ref: dep-9d4c
+    text: "deploy dep-9d4c rollout of 9d4c1e8 to cart-svc production"
+    is_cause: true
+
+decoys:
+  - kind: deploy
+    service: inventory-svc
+    offset_s: -600
+    ref: dep-11f0
+    text: "deploy dep-11f0 inventory-svc, adjust low stock warning copy"
+
+smoking_gun_log: "connection pool exhausted, 0 of 20 connections available, query cart_items full scan 480000 rows"
+
+ground_truth:
+  root_service: cart-svc
+  fault_artifact: "deploy dep-9d4c (commit 9d4c1e8) on cart-svc added a query missing an index on user_id, saturating the connection pool as query time grew under load"
+  abstain_expected: false
+  blast_radius: [checkout-svc, web-bff, edge-gateway]
+  notes: >
+    Standard case. The causal deploy is roughly 7 minutes before symptoms
+    cross the alert threshold, since pool exhaustion needs sustained load
+    to build up. An older decoy deploy to inventory-svc is copy only and
+    predates the real cause, so a naive most-recent-change heuristic still
+    lands on the right answer here.

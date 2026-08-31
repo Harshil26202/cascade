@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-e3a3ae27-fa56-4539-b2f6-b93449a8e815",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_5dd911ac-3397-4643-9328-48dc3f34907a",
+            "function": {
+              "arguments": "{\"service\":\"search-svc\",\"since_ts\":\"2026-08-14T02:04:00Z\",\"until_ts\":\"2026-08-14T02:06:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to produce hypotheses. We have evidence: alerts for edge-gateway, web-bff, catalog-svc. Deploy events: search-svc deploy at 02:04, catalog-svc deploy at 02:08:35 (mid incident). Metrics show catalog-svc error rate spiking at 02:09, after its deploy at 02:08:35. So likely cause is the catalog-svc deploy (maybe bad code). Also search-svc deploy earlier but metrics for search-svc unknown; we haven't fetched metric due to size. Could narrow further: get_metric for search-svc around 02:04-02:09 with small window. Let's try 1 minute intervals."
+      }
+    }
+  ],
+  "created": 1788192183,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_84bf0227ec",
+  "usage": {
+    "completion_tokens": 199,
+    "prompt_tokens": 4363,
+    "total_tokens": 4562,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 145,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.16738394,
+    "prompt_time": 0.224651068,
+    "completion_time": 0.420875464,
+    "total_time": 0.645526532
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8ymc3edhv763spnsh4ab5",
+    "seed": 527642558
+  }
+}

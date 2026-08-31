@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-4d491748-63e4-437b-a47a-085e8baa17aa",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_0b536681-e922-4e4e-86aa-d2b23dc45ff2",
+            "function": {
+              "arguments": "{\"level\":\"ERROR\",\"limit\":20,\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:00:00Z\",\"until_ts\":\"2026-08-14T02:05:00Z\"}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to run the query_logs as specified."
+      }
+    }
+  ],
+  "created": 1788192550,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_02b0d31eca",
+  "usage": {
+    "completion_tokens": 94,
+    "prompt_tokens": 901,
+    "total_tokens": 995,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 11,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.307229279,
+    "prompt_time": 0.041572889,
+    "completion_time": 0.211030985,
+    "total_time": 0.252603874
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c99vgze858bwvbh2eh65dd",
+    "seed": 981691148
+  }
+}

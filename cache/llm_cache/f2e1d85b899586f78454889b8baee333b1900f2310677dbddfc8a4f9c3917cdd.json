@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7KjOfjnm7fjO5VsgAnp08EA3XsN",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"predicted_service\":\"edge-gateway\",\"abstained\":false,\"reasoning\":\"edge-gateway is the most likely root cause: it is the upstream dependency directly failing for web-bff, while web-bff failures then appear to propagate to checkout-svc, catalog-svc, auth-svc, and cart-svc, with further downstream effects on their dependents. edge-gateway also shows repeated local timeout, connection-reset, and circuit-breaker failures despite having no named upstream, consistent with it being the originating failing boundary rather than merely reporting a downstream dependency failure.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986801,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 343,
+    "prompt_tokens": 7859,
+    "total_tokens": 8202,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 214,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 7856,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

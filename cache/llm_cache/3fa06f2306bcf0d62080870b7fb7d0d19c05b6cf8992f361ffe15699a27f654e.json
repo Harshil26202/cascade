@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-45551838-9ac0-4ca5-93f5-5de692b95c1d",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_6f0c531d-d23c-49bc-be34-cf5c147b68a4",
+            "function": {
+              "arguments": "{}",
+              "name": "get_alerts"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to investigate blast radius services: edge-gateway, web-bff, catalog-svc, auth-svc, cart-svc, checkout-svc, search-svc. Origin candidates: catalog-svc, search-svc, web-bff.\n\nWe need to query logs, metrics, alerts, deploys, config changes, commits. Then propose 2-4 ranked root cause hypotheses, each with a falsification query (tool call) that would kill the hypothesis if result inconsistent.\n\nWe must check every anomalous service for correlated deploy/config/commit. Also consider services that never alerted but could be source.\n\nFirst, get alerts."
+      }
+    }
+  ],
+  "created": 1788190987,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4140daa9c2",
+  "usage": {
+    "completion_tokens": 150,
+    "prompt_tokens": 950,
+    "total_tokens": 1100,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 130,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.456013588,
+    "prompt_time": 0.11410968,
+    "completion_time": 0.320162487,
+    "total_time": 0.434272167
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c7t4dfe51s4xwkqkmjp5gc",
+    "seed": 1280195407
+  }
+}

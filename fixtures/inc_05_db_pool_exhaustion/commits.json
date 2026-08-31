@@ -1,0 +1,8 @@
+[
+  {
+    "service": "cart-svc",
+    "sha": "9d4c1e8",
+    "text": "feat(cart) add saved-for-later count, query cart_items without index on user_id",
+    "ts": "2026-08-14T02:02:40Z"
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "id": "chatcmpl-EI7FnuFcXKi0m3ivAJ0fsidLMiGdU",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_5v9NbwT9MP3MqrU2svx1GqKi",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-1948ddc204af\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_BsMhVdQ7NOhplLIOQLRahykn",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-aedb54b484f8\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_14OIYYa4FXb8VfDf9cyvJyny",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-6b09c1f1a4d8\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_43zWybPWe07wAybjcQ1dDBDe",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-da576a4b8aab\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_3Ykf6TU6NYumILALSPROT0AB",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-cf5cbf7f7d52\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_jxUjPCDPVbtlbpVz8Nf3YKFj",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-6e11a0c19a1a\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_QyWicjq43VuxuCkrSa9YVkw0",
+            "function": {
+              "arguments": "{\"service\": \"web-bff\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:15:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_Z94hlgVetrPElbgTTjsLQPSN",
+            "function": {
+              "arguments": "{\"service\": \"catalog-svc\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:15:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_8jiaNHzjO6xSvNeHGqWOHM32",
+            "function": {
+              "arguments": "{}",
+              "name": "get_dep_graph"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986495,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 290,
+    "prompt_tokens": 1937,
+    "total_tokens": 2227,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 1934,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

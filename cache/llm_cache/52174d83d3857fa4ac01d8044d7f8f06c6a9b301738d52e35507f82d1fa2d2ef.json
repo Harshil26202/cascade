@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-360fb7bd-c43a-4fa9-993a-1b6521faa56f",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_41bb2450-2c08-4b4a-80bb-5772e24833d9",
+            "function": {
+              "arguments": "{}",
+              "name": "get_deploys"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have metric showing error_rate spikes at 02:09:00 to 0.5197, after deploy at 02:08:35. Logs show circuit breaker open errors starting at 02:08:50. Need to confirm deploy event dep\u20117a31 at 02:08:35. Let's query deploys."
+      }
+    }
+  ],
+  "created": 1788192625,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_068241849b",
+  "usage": {
+    "completion_tokens": 86,
+    "prompt_tokens": 2098,
+    "total_tokens": 2184,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 70,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.308054332,
+    "prompt_time": 0.098828567,
+    "completion_time": 0.180622408,
+    "total_time": 0.279450975
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c9c4g8edcbzxmj37s64r8k",
+    "seed": 1173261121
+  }
+}

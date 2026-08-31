@@ -1,0 +1,151 @@
+{
+  "id": "chatcmpl-EI7IT0vCQLJ4MfgeGwUJkmZU5yMyj",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_HnKSxq8Hn6SPZz8mxkIm0rum",
+            "function": {
+              "arguments": "{}",
+              "name": "get_alerts"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_BWWXQld7wfssAVuhEkulxeyP",
+            "function": {
+              "arguments": "{}",
+              "name": "get_dep_graph"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_QSubS8dJpcXcqeQF0RthQevH",
+            "function": {
+              "arguments": "{}",
+              "name": "get_deploys"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_NuCo8dxatSzbyaLTjZgAaC80",
+            "function": {
+              "arguments": "{}",
+              "name": "get_config_changes"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_9gs3QvhLjZdJO0c4d3VAgFFw",
+            "function": {
+              "arguments": "{}",
+              "name": "get_commits"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_SF9fo1Wi2Pt7l1GeE75xY8Ad",
+            "function": {
+              "arguments": "{\"service\": \"edge-gateway\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_Itl8dx4WZqibK8SLVIUwdjtX",
+            "function": {
+              "arguments": "{\"service\": \"web-bff\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_qLCdu5CgBjf2AzUFhXngHA8X",
+            "function": {
+              "arguments": "{\"service\": \"auth-svc\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_JRY8EP9jtLvXLEUhEHfYxFQu",
+            "function": {
+              "arguments": "{\"service\": \"catalog-svc\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_p5UoKowZcJtSdsv7Na2Asu6K",
+            "function": {
+              "arguments": "{\"service\": \"cart-svc\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_sd48VLp7fuP8ARfngI5Vtaqc",
+            "function": {
+              "arguments": "{\"service\": \"checkout-svc\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_kNHWgFp3CMe3e3BnJUazz0et",
+            "function": {
+              "arguments": "{\"service\": \"pricing-svc\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_vRKTTlGqBvrHKJQbxcMXYb9y",
+            "function": {
+              "arguments": "{\"service\": \"inventory-svc\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986661,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 208,
+    "prompt_tokens": 912,
+    "total_tokens": 1120,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

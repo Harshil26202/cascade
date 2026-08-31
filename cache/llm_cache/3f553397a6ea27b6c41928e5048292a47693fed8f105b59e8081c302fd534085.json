@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-3e145e40-5e82-4459-b49e-038f589e333e",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_5eff9384-887d-47ed-a75d-d2746108beca",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:08:00Z\",\"until_ts\":\"2026-08-14T02:10:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "The metric shows low error rate (~0.2%). But alerts show 52% error rate. Possibly alerts are based on a different time window earlier. Need to query earlier window maybe 02:09 when alert fired. Let's get metric around 02:09."
+      }
+    }
+  ],
+  "created": 1788191168,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9241e9962b",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 3420,
+    "total_tokens": 3529,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 55,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.370092118,
+    "prompt_time": 1.073376179,
+    "completion_time": 0.230933055,
+    "total_time": 1.304309234
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c7zmeaetjbmcezbm6nev0d",
+    "seed": 31358782
+  }
+}

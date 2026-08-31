@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-6af21336-226d-4be3-878f-380517feff8d",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_1988a4d4-d52e-4b7e-9b5d-23249e968e98",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:08:35Z\",\"until_ts\":\"2026-08-14T02:12:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have metric data from 02:08:00 to 02:08:30, error_rate low (<0.003). Need after 02:08:35 up to 02:12. The query returned only first 4 rows; need more rows. Let's request more rows or extend limit. Probably default limit 50, but we only got 4 rows because maybe data points every 10 seconds; need rows after 02:08:35. Let's query again with since_ts 02:08:35."
+      }
+    }
+  ],
+  "created": 1788192408,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_5781dfb07c",
+  "usage": {
+    "completion_tokens": 168,
+    "prompt_tokens": 1202,
+    "total_tokens": 1370,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 109,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.276552354,
+    "prompt_time": 0.051446054,
+    "completion_time": 0.349603808,
+    "total_time": 0.401049862
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c95g66etntbpsky7qajgwd",
+    "seed": 116221340
+  }
+}

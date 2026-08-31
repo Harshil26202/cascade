@@ -1,0 +1,14 @@
+[
+  {
+    "service": "catalog-svc",
+    "deploy_id": "dep-9c01",
+    "text": "deploy dep-9c01 catalog-svc, add product review count to listing card",
+    "ts": "2026-08-14T01:55:00Z"
+  },
+  {
+    "service": "web-bff",
+    "deploy_id": "dep-d4e2",
+    "text": "deploy dep-d4e2 web-bff, copy update on the error pages, no logic change",
+    "ts": "2026-08-14T02:09:42Z"
+  }
+]

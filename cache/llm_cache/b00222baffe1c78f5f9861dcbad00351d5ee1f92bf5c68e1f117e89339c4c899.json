@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-aaf62277-2f31-4fda-9352-528cf1d21bce",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"id\": \"h1\",\n  \"verdict\": \"killed\",\n  \"evidence\": [\n    {\n      \"type\": \"log\",\n      \"service\": \"web-bff\",\n      \"ts\": \"2026-08-14T02:00:03.488000Z\",\n      \"request_id\": \"req-e78f52c195\",\n      \"message\": \"circuit breaker open, failing fast\"\n    },\n    {\n      \"type\": \"log\",\n      \"service\": \"edge-gateway\",\n      \"ts\": \"2026-08-14T02:00:01.200000Z\",\n      \"request_id\": \"req-14fcbb617c\",\n      \"message\": \"circuit breaker open, failing fast\"\n    },\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:00:06.241000Z\",\n      \"request_id\": \"req-cc3ddbf1ed\",\n      \"message\": \"circuit breaker open, failing fast\"\n    }\n  ],\n  \"explanation\": \"The logs from three critical services (web-bff, edge-gateway, and catalog-svc) all show circuit breakers opening and returning 502/503 errors within seconds of each other, indicating a systemic failure that prevented normal request processing and caused the system to be effectively down.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning": "We need to produce JSON with id \"h1\", verdict, evidence array, explanation. We must base on evidence. The incident likely about errors cascade. Need decide verdict: survive (system still functional) or killed (service down). Based on logs: many errors across services, circuit breakers open, 502/503 responses. Likely outage. So verdict \"killed\". Provide evidence entries from logs. Must include type \"log\", service, ts, request_id, message. Use entries from above. Provide at least one. Explanation one paragraph.\n\nLet's craft JSON."
+      }
+    }
+  ],
+  "created": 1788192546,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9241e9962b",
+  "usage": {
+    "completion_tokens": 422,
+    "prompt_tokens": 1638,
+    "total_tokens": 2060,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 116,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.369984831,
+    "prompt_time": 0.093716243,
+    "completion_time": 0.892111799,
+    "total_time": 0.985828042
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c99p0ge0kshhbyfesjzckp",
+    "seed": 141802283
+  }
+}

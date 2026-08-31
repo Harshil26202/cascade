@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7GDg5R6nwOM1mcKvFVsBOgrz4UG",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"blast_radius\": [\n    \"edge-gateway\",\n    \"web-bff\",\n    \"auth-svc\",\n    \"catalog-svc\",\n    \"cart-svc\",\n    \"checkout-svc\",\n    \"pricing-svc\",\n    \"inventory-svc\"\n  ],\n  \"suspected_origin_candidates\": [\n    \"pricing-svc\",\n    \"auth-svc\",\n    \"cart-svc\"\n  ],\n  \"reasoning\": \"pricing-svc and auth-svc have the highest error rates by a wide margin at roughly 18%, making them the strongest origin candidates rather than downstream symptoms. pricing-svc is especially plausible because it is called by cart-svc, whose elevated errors can propagate through web-bff to edge-gateway. auth-svc is also a likely independent failure point because web-bff calls it directly and both web-bff and edge-gateway are alerting. cart-svc is a lower-probability candidate because its alert may be a consequence of pricing-svc failures. The blast radius includes every alerting service plus each of their direct dependencies.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986521,
+  "model": "gpt-5.6-luna",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 476,
+    "prompt_tokens": 1409,
+    "total_tokens": 1885,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 243,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 1406,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

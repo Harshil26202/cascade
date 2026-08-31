@@ -1,0 +1,14 @@
+[
+  {
+    "service": "checkout-svc",
+    "deploy_id": "dep-c001",
+    "text": "deploy dep-c001 checkout-svc, add order summary analytics event, no consumer changes",
+    "ts": "2026-08-14T02:02:20Z"
+  },
+  {
+    "service": "order-svc",
+    "deploy_id": "dep-e29a",
+    "text": "deploy dep-e29a order-svc, new order schema field gift_message, consumer not updated for legacy readers",
+    "ts": "2026-08-14T02:08:25Z"
+  }
+]

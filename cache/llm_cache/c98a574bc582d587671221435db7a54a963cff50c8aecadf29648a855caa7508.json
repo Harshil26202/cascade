@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7KpExIdgnSeX89l6uFtJuFgDe6t",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"predicted_service\":\"cart-svc\",\"abstained\":false,\"reasoning\":\"cart-svc is the most likely root cause: it fired first and has the highest observed error rate (5.56%), while multiple dependent services (pricing-svc and inventory-svc) report failures attributed to cart-svc, including resets, upstream 500/503s, timeouts, and circuit-breaker opens. The edge-gateway, web-bff, and checkout-svc alerts are more consistent with downstream/cascading impact.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986807,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 370,
+    "prompt_tokens": 7962,
+    "total_tokens": 8332,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 250,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 7959,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "service": "edge-gateway",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0392,
+    "fired_at": "2026-08-14T02:10:10Z"
+  },
+  {
+    "service": "web-bff",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0368,
+    "fired_at": "2026-08-14T02:10:10Z"
+  },
+  {
+    "service": "auth-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.1803,
+    "fired_at": "2026-08-14T02:10:10Z"
+  },
+  {
+    "service": "cart-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0346,
+    "fired_at": "2026-08-14T02:10:10Z"
+  },
+  {
+    "service": "pricing-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.1804,
+    "fired_at": "2026-08-14T02:10:10Z"
+  }
+]

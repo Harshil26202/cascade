@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-64aefd26-3282-40b1-9992-43e7150c788b",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_a4a2133b-47a0-4c9d-a455-b908e9d0d9d6",
+            "function": {
+              "arguments": "{}",
+              "name": "get_dep_graph"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have alerts for edge-gateway, web-bff, catalog-svc at same time 2026-08-14T02:09:10Z. Need to get dependency graph."
+      }
+    }
+  ],
+  "created": 1788192256,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_90620edd96",
+  "usage": {
+    "completion_tokens": 60,
+    "prompt_tokens": 1075,
+    "total_tokens": 1135,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 40,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.367087517,
+    "prompt_time": 0.054153001,
+    "completion_time": 0.126445596,
+    "total_time": 0.180598597
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c90wa8escverawz0jr5ja6",
+    "seed": 1335660514
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7Gz446Egtdr4lmWSiYFLHe6U3oD",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h1\",\"verdict\":\"survive\",\"evidence\":[{\"type\":\"metric\",\"service\":\"auth-svc\",\"ts\":\"2026-08-14 02:10:00\",\"message\":\"auth-svc error_rate rose from 0.0011 at 02:09:50 to 0.1797; latency_p99_ms rose from 70 to 280 and RPS fell from 497.8 to 297.7.\"},{\"type\":\"trace\",\"service\":\"auth-svc\",\"ts\":\"2026-08-14 02:10:15\",\"message\":\"Trace trc-989831b854b0 contains auth-svc span sp-6b448ce2, child of web-bff span sp-ea4df5c0, with status error and duration_ms 280.\"},{\"type\":\"trace\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14 02:10:15\",\"message\":\"In trace trc-989831b854b0, catalog-svc span sp-cf89352a, a sibling of auth-svc beneath web-bff, completed with status ok in 80 ms.\"},{\"type\":\"trace\",\"service\":\"checkout-svc\",\"ts\":\"2026-08-14 02:10:15\",\"message\":\"In trace trc-989831b854b0, checkout-svc span sp-161fc31d, a sibling of auth-svc beneath web-bff, completed with status ok in 260 ms.\"},{\"type\":\"trace\",\"service\":\"edge-gateway\",\"ts\":\"2026-08-14 02:10:15\",\"message\":\"The root edge-gateway span sp-683de797 in trace trc-989831b854b0 has status error and duration_ms 1232.\"}],\"explanation\":\"The hypothesis survives: auth-svc exhibits a sharp, sustained failure transition exactly at 02:10Z, with error rate increasing from approximately 0.1% to 18% and p99 latency increasing from 70 ms to 280 ms. The sampled failing request contains an errored 280 ms auth-svc child span below web-bff, while catalog-svc and checkout-svc sibling calls succeed, and the request's edge-gateway root span is errored. The trace also contains an independent pricing-svc error, but that does not falsify the directly observed acute auth-svc failure.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986569,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 879,
+    "prompt_tokens": 10658,
+    "total_tokens": 11537,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 366,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 10655,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

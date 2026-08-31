@@ -1,0 +1,41 @@
+id: inc_09_poison_queue_message
+title: A malformed order message crash loops the order-svc consumer
+seed: 909
+window_s: 1200
+t0_s: 540
+difficulty: standard
+
+fault:
+  type: poison_queue_message
+  target: order-svc
+  mode: step
+  error_rate_target: 0.6
+  latency_mult: 2.0
+
+evidence:
+  - kind: deploy
+    service: order-svc
+    offset_s: -35
+    ref: dep-e29a
+    text: "deploy dep-e29a order-svc, new order schema field gift_message, consumer not updated for legacy readers"
+    is_cause: true
+
+decoys:
+  - kind: deploy
+    service: checkout-svc
+    offset_s: -400
+    ref: dep-c001
+    text: "deploy dep-c001 checkout-svc, add order summary analytics event, no consumer changes"
+
+smoking_gun_log: "KeyError: gift_message, failed to deserialize order message, requeueing, consumer crash loop"
+
+ground_truth:
+  root_service: order-svc
+  fault_artifact: "deploy dep-e29a on order-svc shipped a new order schema field that its own consumer cannot deserialize, crash looping on every message produced after the deploy"
+  abstain_expected: false
+  blast_radius: [notification-svc, checkout-svc]
+  notes: >
+    Standard case. The causal deploy lands 35 seconds before the alert and
+    the deserialization error names the exact field, making this the
+    easiest incident in the corpus once the agent reads past the alert
+    noise into the actual log message.

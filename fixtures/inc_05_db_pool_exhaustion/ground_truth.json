@@ -1,0 +1,15 @@
+{
+  "root_service": "cart-svc",
+  "fault_artifact": "deploy dep-9d4c (commit 9d4c1e8) on cart-svc added a query missing an index on user_id, saturating the connection pool as query time grew under load",
+  "abstain_expected": false,
+  "blast_radius": [
+    "checkout-svc",
+    "web-bff",
+    "edge-gateway"
+  ],
+  "notes": "Standard case. The causal deploy is roughly 7 minutes before symptoms cross the alert threshold, since pool exhaustion needs sustained load to build up. An older decoy deploy to inventory-svc is copy only and predates the real cause, so a naive most-recent-change heuristic still lands on the right answer here.\n",
+  "incident_id": "inc_05_db_pool_exhaustion",
+  "title": "Unindexed query exhausts the cart-svc database connection pool",
+  "difficulty": "standard",
+  "t0_ts": "2026-08-14T02:11:00Z"
+}

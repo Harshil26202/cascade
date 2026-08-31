@@ -1,0 +1,55 @@
+{
+  "id": "chatcmpl-EI7JdnyCJk0T1LtZdrTshRTxznrVW",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_dXPjtxFB3ZNSVOKC2EQjo3hS",
+            "function": {
+              "arguments": "{\"service\":\"payment-svc\",\"contains\":\"gateway call took\",\"since_ts\":\"2026-08-14T02:08:00Z\",\"until_ts\":\"2026-08-14T02:10:00Z\",\"limit\":50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986733,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 63,
+    "prompt_tokens": 823,
+    "total_tokens": 886,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

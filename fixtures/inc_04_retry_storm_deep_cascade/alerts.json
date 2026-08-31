@@ -1,0 +1,16 @@
+[
+  {
+    "service": "edge-gateway",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.98,
+    "fired_at": "2026-08-14T02:08:10Z"
+  },
+  {
+    "service": "web-bff",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.98,
+    "fired_at": "2026-08-14T02:08:10Z"
+  }
+]

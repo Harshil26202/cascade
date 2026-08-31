@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7MRTEAf8e4jG6vrIlSvRYKePkMB",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h2\",\"verdict\":\"killed\",\"evidence\":[{\"type\":\"metric\",\"service\":\"search-svc\",\"ts\":\"2026-08-14 02:04:00\",\"message\":\"error_rate=0.0044, latency_p50_ms=45.0, latency_p99_ms=180.0, rps=152.8\"},{\"type\":\"metric\",\"service\":\"search-svc\",\"ts\":\"2026-08-14 02:09:00\",\"message\":\"error_rate=0.0038, latency_p50_ms=45.0, latency_p99_ms=180.0, rps=150.8\"},{\"type\":\"metric\",\"service\":\"search-svc\",\"ts\":\"2026-08-14 02:14:00\",\"message\":\"error_rate=0.0042, latency_p50_ms=45.0, latency_p99_ms=180.0, rps=148.4\"},{\"type\":\"metric\",\"service\":\"search-svc\",\"ts\":\"2026-08-14 02:17:00\",\"message\":\"error_rate=0.0043, latency_p50_ms=45.0, latency_p99_ms=180.0, rps=152.2\"}],\"explanation\":\"Search-svc shows no correlated degradation after 02:04 or preceding the stated 02:09 catalog-svc spike: p50 and p99 latency remain fixed at 45 ms and 180 ms, error rate stays within the normal approximately 0.35%-0.45% range, and request volume remains near 150 RPS through at least 02:17. These stable source-service metrics falsify the claimed search-originated failure and therefore the proposed deployment-to-catalog amplification chain.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986907,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 368,
+    "prompt_tokens": 8197,
+    "total_tokens": 8565,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 8194,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

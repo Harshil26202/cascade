@@ -1,0 +1,14 @@
+{
+  "root_service": "catalog-svc",
+  "fault_artifact": "deploy dep-7a31 (commit 4f1a9c2) on catalog-svc dereferences promo.price without a null check",
+  "abstain_expected": false,
+  "blast_radius": [
+    "web-bff",
+    "edge-gateway"
+  ],
+  "notes": "Standard case. catalog-svc alerts loudly and its own deploy is the closest preceding change with a matching stack trace in the logs.\n",
+  "incident_id": "inc_01_bad_deploy",
+  "title": "Deploy ships a null pointer in catalog-svc price formatting",
+  "difficulty": "standard",
+  "t0_ts": "2026-08-14T02:09:00Z"
+}

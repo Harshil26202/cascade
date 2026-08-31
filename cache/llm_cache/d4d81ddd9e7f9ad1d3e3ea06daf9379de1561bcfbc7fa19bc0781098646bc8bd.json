@@ -1,0 +1,65 @@
+{
+  "id": "chatcmpl-c3d7cffe-c95e-40ed-b51f-d3de3df56319",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_32f6f9e6-c6a8-4c99-9d00-9c60dd9be033",
+            "function": {
+              "arguments": "{\"service\":\"edge-gateway\",\"since_ts\":\"2026-08-14T02:07:00Z\",\"until_ts\":\"2026-08-14T02:10:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have alerts for edge-gateway and web-bff error_rate_breach at 2026-08-14T02:08:10Z. Metrics show error_rate low (~0.004-0.005) not 0.98. Perhaps alerts are misfiring? Need more data around that time. Let's query metrics closer to 02:08."
+      }
+    }
+  ],
+  "created": 1788193645,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_5082008e34",
+  "usage": {
+    "completion_tokens": 130,
+    "prompt_tokens": 2446,
+    "total_tokens": 2576,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 76,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 768,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.285012271,
+    "prompt_time": 0.619700186,
+    "completion_time": 0.290453849,
+    "total_time": 0.910154035
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1cab7q0e29bmzsv2bna5qy1",
+    "seed": 1761361550
+  }
+}

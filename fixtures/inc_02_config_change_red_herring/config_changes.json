@@ -1,0 +1,8 @@
+[
+  {
+    "service": "auth-svc",
+    "change_id": "cfg-12",
+    "text": "config change auth-svc jwt_ttl reduced from 3600s to 30s",
+    "ts": "2026-08-14T02:00:00Z"
+  }
+]

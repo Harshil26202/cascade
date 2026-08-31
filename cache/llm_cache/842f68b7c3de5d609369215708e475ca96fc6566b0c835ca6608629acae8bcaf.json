@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-1cb0f08f-ece1-41cd-8f60-91a06b736ddd",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_07244b28-02e0-40dd-aaf1-68fb0af6532d",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:12:00Z\",\"until_ts\":\"2026-08-14T02:14:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to produce hypotheses. We have only metric data for catalog-svc showing low error rates before incident. Need to see spike. Let's query later window where error spikes. Use narrower window maybe 02:12-02:14."
+      }
+    }
+  ],
+  "created": 1788191830,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4200b3f836",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 3007,
+    "total_tokens": 3110,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 49,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.664223937,
+    "prompt_time": 0.363340548,
+    "completion_time": 0.218280436,
+    "total_time": 0.581620984
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8kvf4emss48k27w02h2e9",
+    "seed": 2019469345
+  }
+}

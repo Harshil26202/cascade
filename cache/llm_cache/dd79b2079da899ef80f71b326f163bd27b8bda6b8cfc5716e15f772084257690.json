@@ -1,0 +1,79 @@
+{
+  "id": "chatcmpl-EI7F5THJP4obtJL3AGHcag5UuV4CQ",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_n6CP3Bq5vIe1Zj0QZJusA43S",
+            "function": {
+              "arguments": "{}",
+              "name": "get_deploys"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_S0jnfeE1sQuT718CbcdRjyGb",
+            "function": {
+              "arguments": "{}",
+              "name": "get_commits"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_U4zmSbbiR8QtIZtZBmu49069",
+            "function": {
+              "arguments": "{\"service\": \"catalog-svc\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:15:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_RVWxAWIUY0jMt5ikXdtATKuG",
+            "function": {
+              "arguments": "{\"trace_id\": \"tr-5051a07e\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986451,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 3816,
+    "total_tokens": 3932,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 3813,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

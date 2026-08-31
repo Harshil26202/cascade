@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-d52741be-6eb3-46ea-aa3f-18169e84e672",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_8cb62935-6fc6-4a69-b961-2bdfcd791ee5",
+            "function": {
+              "arguments": "{\"service\":\"web-bff\",\"since_ts\":\"2026-08-14T02:05:00Z\",\"until_ts\":\"2026-08-14T02:12:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have metric showing sudden spike at 02:09 onward. Need metrics for web-bff and edge-gateway similarly."
+      }
+    }
+  ],
+  "created": 1788191413,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c800245357",
+  "usage": {
+    "completion_tokens": 80,
+    "prompt_tokens": 3479,
+    "total_tokens": 3559,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 26,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.278836102,
+    "prompt_time": 0.295182875,
+    "completion_time": 0.16850488,
+    "total_time": 0.463687755
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8745wehftyjd5vkqgg897",
+    "seed": 1291005701
+  }
+}

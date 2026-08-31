@@ -1,0 +1,65 @@
+{
+  "id": "chatcmpl-805857d7-dd51-4822-be4d-37ec28280eb9",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_2e383ef1-0e4a-49b0-9fa3-4587b00dbf81",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:08:00Z\",\"until_ts\":\"2026-08-14T02:10:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to produce hypotheses. We have some data: alerts for edge-gateway, web-bff, catalog-svc at 02:09:10Z. We fetched metric for catalog-svc from 02:05 to 02:06 showing low error rates (0.001-0.002). So the spike occurs later. Need to see metric around 02:09-02:10. Let's query metric for catalog-svc around that time with narrower window maybe 02:08-02:10."
+      }
+    }
+  ],
+  "created": 1788191829,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_93703442d9",
+  "usage": {
+    "completion_tokens": 161,
+    "prompt_tokens": 2717,
+    "total_tokens": 2878,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 107,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 1536,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.363368202,
+    "prompt_time": 0.259510231,
+    "completion_time": 0.344761394,
+    "total_time": 0.604271625
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8kt91evbtagcn7yqw97fq",
+    "seed": 322640921
+  }
+}

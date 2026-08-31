@@ -1,0 +1,36 @@
+id: inc_08_dns_failure
+title: Flapping DNS resolution for notification-svc's mail relay
+seed: 808
+window_s: 1200
+t0_s: 420
+difficulty: standard
+
+fault:
+  type: dns_failure
+  target: notification-svc
+  mode: intermittent
+  error_rate_target: 0.6
+  latency_mult: 1.4
+
+evidence:
+  - kind: config_change
+    service: notification-svc
+    offset_s: -50
+    ref: cfg-90
+    text: "config change notification-svc mail relay hostname repointed to relay2.internal"
+    is_cause: true
+
+decoys: []
+
+smoking_gun_log: "getaddrinfo ENOTFOUND relay2.internal, mail relay unreachable"
+
+ground_truth:
+  root_service: notification-svc
+  fault_artifact: "config change cfg-90 on notification-svc repointed the mail relay hostname to relay2.internal, which does not resolve, causing intermittent send failures"
+  abstain_expected: false
+  blast_radius: [order-svc]
+  notes: >
+    Standard case with an intermittent onset, failures flap on and off
+    rather than holding steady, distinguishing it from the step and ramp
+    faults elsewhere in the corpus. notification-svc has no callers besides
+    order-svc so the blast radius stays small.

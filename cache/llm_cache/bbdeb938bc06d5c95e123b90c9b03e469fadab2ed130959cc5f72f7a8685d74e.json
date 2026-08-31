@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7DsX2ueYHbetfYJhYUq0fshdwf3",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "## Decision: h1 survives\n\nThe retrieved evidence strongly supports the claimed deployment regression as the cause of the catalog-svc spike.\n\n- **Deployment and code change align with the incident:** `catalog-svc` deployed `dep-7a31`, rolling out commit `4f1a9c2`, at **2026-08-14T02:08:35Z**. The commit explicitly states: \u201c**add discount badge, read promo.price without null check**\u201d (**catalog-svc commit `4f1a9c2`, 2026-08-14T01:57:00Z**).\n\n- **Catalog metrics changed immediately after deployment:** catalog-svc was normal at **02:08:40Z** (`error_rate` **0.18%**, p99 **320 ms**), then at **02:09:00Z** its error rate jumped to **51.97%** and p99 rose to **488 ms**. The approximately **52%** error rate persisted through the queried period, e.g. **52.03% at 02:12:00Z** (catalog-svc metric buckets).\n\n- **The expected new exception is predominant in the sampled post-deploy errors:** of the 28 complete sampled catalog ERROR records returned from **02:09:02.712Z\u201302:09:13.472Z**, 20 contain exactly:\n  `TypeError: cannot read price of undefined at formatDiscountBadge (promo.price null)`\n  That is roughly **71%** of the complete returned sample. Examples:\n  - request `req-8fd6829ecb`, **2026-08-14T02:09:02.744Z**\n  - request `req-63fcb6e742`, **2026-08-14T02:09:03.806Z**\n  - request `req-9e898ccff5`, **2026-08-14T02:09:05.820Z**\n  - request `req-95d23dad35`, **2026-08-14T02:09:12.626Z**\n\n  The remaining logged errors are largely secondary failure behavior\u2014timeouts, upstream 500/503 returns, and circuit breaker openings\u2014consistent with fallout from a dominant application exception.\n\n- **Pre-deploy errors were different:** the pre-deploy error sample from **02:07\u201302:09Z** shows connection resets, upstream responses, timeouts, and circuit-breaker errors, with no retrieved `formatDiscountBadge` / `promo.price` exception. For example, request `req-7e28152eed` at **2026-08-14T02:07:02.058Z** logged `connection reset by peer`; request `req-7c032581b9` at **02:07:45.905Z** logged `request timeout after 320ms`.\n\n- **Propagation path is supported by the dependency graph:** `edge-gateway \u2192 web-bff \u2192 catalog-svc`; specifically, edge-gateway calls web-bff and web-bff calls catalog-svc (retrieved static dependency graph). The post-deploy catalog exception logs identify `web-bff` as upstream, e.g. request `req-8fd6829ecb` at **02:09:02.744Z**.\n\nThe exact exception, code change, deployment timing, and abrupt metric transition all corroborate h1.",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986376,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 715,
+    "prompt_tokens": 12077,
+    "total_tokens": 12792,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 8281,
+      "cached_tokens": 3793,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

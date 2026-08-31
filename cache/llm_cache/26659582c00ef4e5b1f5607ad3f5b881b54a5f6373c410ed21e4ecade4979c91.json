@@ -1,0 +1,103 @@
+{
+  "id": "chatcmpl-EI7GO43ra8K3tEBNulIuGScze1n9v",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_VsIonfmXtRkV8qZeOahX7qQZ",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-989831b854b0\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_mRRGoBoQXY8bTpATpNrA75ix",
+            "function": {
+              "arguments": "{\"trace_id\": \"tr-8cdbc35a\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_Af9xtc3Xz7ZMu3Oo8ucs8BYV",
+            "function": {
+              "arguments": "{\"trace_id\": \"tr-46fa2579\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_Y4QEGkfu3x88P609DTt6hr2c",
+            "function": {
+              "arguments": "{\"service\": \"pricing-svc\", \"level\": \"ERROR\", \"contains\": \"database\", \"since_ts\": \"2026-08-14T02:09:00Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_opIT0JJApHslKbETqW2rPPwt",
+            "function": {
+              "arguments": "{\"service\": \"auth-svc\", \"level\": \"ERROR\", \"contains\": \"database\", \"since_ts\": \"2026-08-14T02:09:00Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_omrrdBiNSbHDhDMcW1oZRKiG",
+            "function": {
+              "arguments": "{\"service\": \"pricing-svc\", \"level\": \"ERROR\", \"contains\": \"connection pool\", \"since_ts\": \"2026-08-14T02:09:00Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_Gz5kp00qQ35e2PcRQ2neCeOl",
+            "function": {
+              "arguments": "{\"service\": \"auth-svc\", \"level\": \"ERROR\", \"contains\": \"connection pool\", \"since_ts\": \"2026-08-14T02:09:00Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986532,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 336,
+    "prompt_tokens": 60004,
+    "total_tokens": 60340,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 26517,
+      "cached_tokens": 33484,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

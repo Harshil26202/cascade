@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-7b7158dc-9858-444a-8fba-1948e362963e",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_e241958d-46b1-4dd3-a0db-d67bafa573ab",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:10:00Z\",\"until_ts\":\"2026-08-14T02:20:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to produce hypotheses. We have alerts for edge-gateway, web-bff, catalog-svc. We have metric data for catalog-svc showing low error rates (0.001-0.002) before incident. Need to see spike. Let's query later window after 02:10."
+      }
+    }
+  ],
+  "created": 1788191828,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4727af4560",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 2427,
+    "total_tokens": 2543,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 62,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.159228903,
+    "prompt_time": 0.125760126,
+    "completion_time": 0.246983126,
+    "total_time": 0.372743252
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8kshwe0ea184mnhqs0bp0",
+    "seed": 1559065771
+  }
+}

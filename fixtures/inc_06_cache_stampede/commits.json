@@ -1,0 +1,8 @@
+[
+  {
+    "service": "pricing-svc",
+    "sha": "5a2f7b1",
+    "text": "chore(pricing) update currency formatting for EUR display",
+    "ts": "2026-08-14T01:42:00Z"
+  }
+]

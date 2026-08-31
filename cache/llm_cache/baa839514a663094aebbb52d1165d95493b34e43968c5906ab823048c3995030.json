@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7LSDcpkHqX7inVIwhy95MKJ5Awi",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"predicted_service\":null,\"abstained\":true,\"reasoning\":\"The evidence does not isolate a single responsible service. Errors are widespread and consist mainly of generic timeout, connection-reset, upstream-5xx, and circuit-breaker symptoms, which are consistent with a shared dependency or network/infrastructure failure rather than one identifiable service. Although auth-svc and pricing-svc have the highest alerted error rates (about 18%), the logs do not establish either as the origin or show a unique failure signature attributable to one service.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986846,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 550,
+    "prompt_tokens": 8041,
+    "total_tokens": 8591,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 430,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 8038,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

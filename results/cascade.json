@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "n_incidents": 3,
+    "top1_accuracy": 1.0,
+    "top3_accuracy": 1.0,
+    "mrr": 1.0,
+    "overconfidence_rate": 0.0,
+    "underconfidence_rate": 0.0
+  },
+  "rows": [
+    {
+      "incident_id": "inc_01_bad_deploy",
+      "difficulty": "standard",
+      "expected_abstain": false,
+      "expected_root": "catalog-svc",
+      "predicted": "catalog-svc",
+      "abstained": false,
+      "correct_top1": true,
+      "correct_top3": true,
+      "reciprocal_rank": 1.0,
+      "overconfident": false,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_04_retry_storm_deep_cascade",
+      "difficulty": "hard_deep_cascade",
+      "expected_abstain": false,
+      "expected_root": "payment-svc",
+      "predicted": "payment-svc",
+      "abstained": false,
+      "correct_top1": true,
+      "correct_top3": true,
+      "reciprocal_rank": 1.0,
+      "overconfident": false,
+      "underconfident": false
+    },
+    {
+      "incident_id": "inc_10_noisy_neighbor",
+      "difficulty": "hard_underdetermined",
+      "expected_abstain": true,
+      "expected_root": null,
+      "predicted": null,
+      "abstained": true,
+      "correct_top1": true,
+      "correct_top3": true,
+      "reciprocal_rank": 1.0,
+      "overconfident": false,
+      "underconfident": false
+    }
+  ]
+}

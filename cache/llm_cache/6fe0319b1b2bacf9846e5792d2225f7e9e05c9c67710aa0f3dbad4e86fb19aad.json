@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-8f6dbc3d-61df-4955-8d94-53dba9949ccc",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"id\": \"h1\",\n  \"verdict\": \"insufficient_evidence\",\n  \"evidence\": [],\n  \"explanation\": \"The investigation only yielded metric query errors indicating the result set was too large to display; no actual log entries, request IDs, timestamps, or service messages were retrieved that could support a determination of whether the catalog-svc survived or was killed.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning": "We need to produce JSON with id \"h1\", verdict, evidence array, explanation. We have only evidence: three queries to get_metric that returned errors \"result too large to display, narrow your query\". Those are not logs, they are metric query errors. The evidence type should be \"log\"? The shape requires evidence items with fields: type, service, ts, request_id, message. But we have no such logs; we only have error messages from metric queries. We cannot fabricate evidence not retrieved. So we have insufficient evidence to make a verdict. Therefore verdict should be \"insufficient_evidence\". Evidence array can be empty? The shape says evidence: [{\"type\": \"log\", ...}] but could be empty array. It says every item must be something you actually retrieved. If we include none, that's fine. Provide empty array. Explanation: one paragraph stating insufficient evidence.\n\nThus output JSON."
+      }
+    }
+  ],
+  "created": 1788192301,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_bb691ea66b",
+  "usage": {
+    "completion_tokens": 274,
+    "prompt_tokens": 387,
+    "total_tokens": 661,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 184,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.683467997,
+    "prompt_time": 0.019582779,
+    "completion_time": 0.583647514,
+    "total_time": 0.603230293
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c926wzerxrss76fb804yzq",
+    "seed": 1173153671
+  }
+}

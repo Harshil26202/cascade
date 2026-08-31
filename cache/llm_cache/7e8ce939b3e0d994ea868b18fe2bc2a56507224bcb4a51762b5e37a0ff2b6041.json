@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7JofgVqScHNbj3YKJJK1TBQ2KDj",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h1\",\"verdict\":\"survive\",\"evidence\":[{\"type\":\"config_change\",\"service\":\"payment-svc\",\"ts\":\"2026-08-14T02:07:20Z\",\"ref\":\"cfg-77\",\"message\":\"config change payment-svc external gateway timeout raised from 400ms to 4000ms\"},{\"type\":\"metric\",\"service\":\"payment-svc\",\"ts\":\"2026-08-14T02:08:00Z\",\"message\":\"Latency changed from p50/p99 120/400ms before 02:08 to 1080/3600ms at 02:08; error rate rose from approximately 0.3% to 1.01% and RPS declined from approximately 83 to 54.\"},{\"type\":\"log\",\"service\":\"payment-svc\",\"ts\":\"2026-08-14T02:08:06.891000Z\",\"request_id\":\"req-cc69b113a4\",\"message\":\"payment gateway call took 3800ms, within configured timeout of 4000ms, not counted as error\"},{\"type\":\"log\",\"service\":\"payment-svc\",\"ts\":\"2026-08-14T02:08:43.940000Z\",\"request_id\":\"req-06c896aaec\",\"message\":\"payment gateway call took 3800ms, within configured timeout of 4000ms, not counted as error\"},{\"type\":\"metric\",\"service\":\"checkout-svc\",\"ts\":\"2026-08-14T02:08:00Z\",\"message\":\"Latency changed from p50/p99 190/660ms before 02:08 to 1150/3860ms at 02:08.\"},{\"type\":\"metric\",\"service\":\"web-bff\",\"ts\":\"2026-08-14T02:08:00Z\",\"message\":\"Latency changed from p50/p99 250/880ms before 02:08 to 2447.5/8000.4ms, while error rate rose from approximately 0.3% to 98%.\"}],\"explanation\":\"The hypothesis survives: the retrieved configuration change raised payment-svc's external-gateway timeout from 400ms to 4000ms at 02:07:20Z, then payment-svc immediately exhibited the predicted 1080ms p50 and 3600ms p99 at 02:08. The falsification logs contain repeated 3800ms gateway calls explicitly accepted within the 4000ms timeout. In the same 02:08 bucket, checkout-svc latency rose to p50/p99 1150/3860ms and web-bff entered broad failure (98% errors, p99 8000.4ms), consistent with slow downstream calls propagating through the checkout/web path.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986744,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 579,
+    "prompt_tokens": 11364,
+    "total_tokens": 11943,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 11361,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-5b8ce3ae-615b-4aa5-a4dd-b29e024250af",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_e65f6721-c072-4100-9861-fb964b30a9c3",
+            "function": {
+              "arguments": "{\"service\":\"web-bff\",\"since_ts\":\"2026-08-14T02:08:00Z\",\"until_ts\":\"2026-08-14T02:10:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We see a spike at 02:09. Need to see other services metrics around same time.\n\nCheck web-bff metric."
+      }
+    }
+  ],
+  "created": 1788191201,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_93703442d9",
+  "usage": {
+    "completion_tokens": 81,
+    "prompt_tokens": 4361,
+    "total_tokens": 4442,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 27,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.372252006,
+    "prompt_time": 0.189159002,
+    "completion_time": 0.171173435,
+    "total_time": 0.360332437
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c80np3eqpbt38ntstwbezq",
+    "seed": 1782185673
+  }
+}

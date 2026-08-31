@@ -1,0 +1,8 @@
+[
+  {
+    "service": "payment-svc",
+    "change_id": "cfg-77",
+    "text": "config change payment-svc external gateway timeout raised from 400ms to 4000ms",
+    "ts": "2026-08-14T02:07:20Z"
+  }
+]

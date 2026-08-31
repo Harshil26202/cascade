@@ -1,0 +1,8 @@
+[
+  {
+    "service": "inventory-svc",
+    "change_id": "cfg-33",
+    "text": "config change inventory-svc cache ttl aligned to a fixed clock boundary, all keys expire together",
+    "ts": "2026-08-14T02:11:30Z"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-ca7ffed9-fb38-4232-9251-e0623cdf460c",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"id\": \"h1\",\n  \"verdict\": \"killed\",\n  \"evidence\": [\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:00:06.241000Z\",\n      \"request_id\": \"req-cc3ddbf1ed\",\n      \"message\": \"circuit breaker open, failing fast\"\n    },\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:00:06.733000Z\",\n      \"request_id\": \"req-5718e5cb62\",\n      \"message\": \"upstream returned 503, retrying\"\n    },\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:00:08.500000Z\",\n      \"request_id\": \"req-efbc33db94\",\n      \"message\": \"connection reset by peer\"\n    },\n    {\n      \"type\": \"log\",\n      \"service\": \"catalog-svc\",\n      \"ts\": \"2026-08-14T02:00:09.978000Z\",\n      \"request_id\": \"req-95304f0300\",\n      \"message\": \"upstream returned 503, retrying\"\n    }\n  ],\n  \"explanation\": \"The error logs from catalog-svc within the observed window show a circuit breaker opening, repeated upstream 503 responses, and a connection reset, all resulting in 5xx status codes and high latency, indicating that the service was unable to fulfill requests and was effectively down during the incident.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning": "We need to produce JSON with id \"h1\", verdict, evidence array, explanation. Based on logs, we have errors from catalog-svc indicating circuit breaker open, upstream 503, connection reset. Likely indicates service failure, maybe causing outage. The question: we need to decide survive/killed/insufficient_evidence. Probably the incident is about catalog-svc failure; evidence shows errors, so verdict maybe \"killed\" (service down). But need to interpret: The incident likely is that catalog-svc is failing. The logs show errors, but we need to decide if the service survived or was killed. The presence of circuit breaker open suggests service is not responding, so likely killed. So verdict \"killed\". Provide evidence entries from logs. Provide explanation summarizing.\n\nWe need to include each evidence item with type \"log\", service, ts, request_id, message. Use the four rows. Provide at least one. Could include all four. Provide explanation one paragraph.\n\nReturn JSON."
+      }
+    }
+  ],
+  "created": 1788192575,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e1a78f200e",
+  "usage": {
+    "completion_tokens": 580,
+    "prompt_tokens": 673,
+    "total_tokens": 1253,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 204,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.615085129,
+    "prompt_time": 0.038485088,
+    "completion_time": 1.221469783,
+    "total_time": 1.259954871
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c9ajh3ee1tk75x7cktbwv2",
+    "seed": 23760187
+  }
+}

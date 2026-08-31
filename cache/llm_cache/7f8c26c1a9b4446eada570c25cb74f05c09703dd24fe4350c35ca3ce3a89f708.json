@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7IsxqQLYDNXRRpkXmqkg19w99t0",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"abstain_recommended\":true,\"abstain_reason\":\"No deploy, config change, or commit correlates with the 02:10 UTC onset in any blast-radius service; the only deploy was an unrelated search-svc synonym typo at 01:30 UTC. auth-svc and pricing-svc\u2014the two independently failing leaf services\u2014both stepped simultaneously from ~0.1% to ~18% errors, with latency rising 4x and RPS falling, despite having no dependency path between them. Their logs show symmetric generic connection resets, timeouts, and circuit-breaker behavior rather than service-specific failures. cart-svc, web-bff, and edge-gateway degrade downstream along known paths. This supports a shared external/platform/network cause, but the available evidence does not identify a specific service origin.\",\"hypotheses\":[]}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986686,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 362,
+    "prompt_tokens": 63991,
+    "total_tokens": 64353,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 180,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 63988,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

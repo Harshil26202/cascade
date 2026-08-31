@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7J5Zrx4csTCqkvgW7ldnk5CKNXK",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"blast_radius\":[\"edge-gateway\",\"web-bff\",\"auth-svc\",\"catalog-svc\",\"cart-svc\",\"checkout-svc\"],\"suspected_origin_candidates\":[\"auth-svc\",\"web-bff\",\"catalog-svc\",\"cart-svc\"],\"reasoning\":\"The blast radius includes both alerting services and all direct dependencies of the alerting web-bff; edge-gateway depends directly on web-bff, while web-bff depends on auth, catalog, cart, and checkout. auth-svc is the leading origin candidate because it is a shared dependency likely used across requests and could produce broad web-bff failures that propagate to edge-gateway. web-bff itself is next most likely as the immediate common failure point. catalog-svc and cart-svc are lower-confidence candidates because failures there could affect substantial portions of BFF traffic, whereas checkout-svc is likely limited by its lower request volume.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986699,
+  "model": "gpt-5.6-luna",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 571,
+    "prompt_tokens": 1236,
+    "total_tokens": 1807,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 375,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 1233,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

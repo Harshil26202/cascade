@@ -1,0 +1,65 @@
+{
+  "id": "chatcmpl-e5ff1ce5-a10a-49fd-a122-d023747834f6",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_7bf87456-e1d7-456c-8351-94787bb0f81b",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:08:30Z\",\"until_ts\":\"2026-08-14T02:09:30Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to propose hypotheses with evidence. So far we have alerts for edge-gateway, web-bff, catalog-svc. Deploys: search-svc at 02:04, catalog-svc at 02:08:35. Metrics for catalog-svc around 02:06 show low error rates (0.0016-0.0025) not high. The alert observed error_rate 0.52 at 02:09:10. So maybe the error spike happened after 02:08:35 deploy of catalog-svc. Need metric after that. Let's query metric later narrow window 02:08:30 to 02:09:30."
+      }
+    }
+  ],
+  "created": 1788192106,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4b2f03d631",
+  "usage": {
+    "completion_tokens": 193,
+    "prompt_tokens": 3032,
+    "total_tokens": 3225,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 139,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 2560,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.306013738,
+    "prompt_time": 1.002116655,
+    "completion_time": 0.457905667,
+    "total_time": 1.460022322
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8w8pdex695tmq2ttnas0q",
+    "seed": 1884010422
+  }
+}

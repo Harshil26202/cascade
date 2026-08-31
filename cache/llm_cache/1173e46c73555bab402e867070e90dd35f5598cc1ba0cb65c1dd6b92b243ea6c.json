@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-25cd9d41-f92c-431e-8b06-02402b334a34",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_3e23d48a-dcea-4b95-ae32-6ab1c65bb1b0",
+            "function": {
+              "arguments": "{\"level\":\"ERROR\",\"limit\":20,\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:00:00Z\",\"until_ts\":\"2026-08-14T02:20:00Z\"}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to investigate incident. Alerts fired at 02:09:10Z for edge-gateway, web-bff, catalog-svc with high error rates. Need blast radius: services impacted downstream/upstream. Get dependency graph but too large. We can query specific parts? Maybe get_dep_graph with filters? Not supported. Could query logs for errors. Let's get logs for each service around time."
+      }
+    }
+  ],
+  "created": 1788192260,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4727af4560",
+  "usage": {
+    "completion_tokens": 165,
+    "prompt_tokens": 1480,
+    "total_tokens": 1645,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 82,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.162894658,
+    "prompt_time": 0.127110883,
+    "completion_time": 0.347812719,
+    "total_time": 0.474923602
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c91039e21bnraa4v4t7z84",
+    "seed": 400600788
+  }
+}

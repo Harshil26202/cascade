@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7JKYR4eeMuF1C1GUQ2TRd1Zty7Q",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "## Incident summary\n\nAt **02:08:00Z**, `web-bff` and its caller `edge-gateway` jumped simultaneously to **98% errors** and roughly **8 s p99 latency**. This is not consistent with the initially suggested `auth-svc`, `catalog-svc`, or `cart-svc` candidates:\n\n- `auth-svc` stayed at **18 ms p50 / 70 ms p99** with ~0.1% errors.\n- `catalog-svc` stayed at **80 ms / 320 ms** with ~0.2% errors.\n- `cart-svc` stayed at **70 ms / 280 ms** with ~0.2% errors.\n- Their downstream services (`search`, `pricing`, `inventory`) were also normal.\n- No deploys or commits occurred in the window for any blast-radius service. The only correlated change was a `payment-svc` config change at **02:07:20Z**.\n\nThe overlooked anomalous path is:\n\n`edge-gateway \u2192 web-bff \u2192 checkout-svc \u2192 payment-svc \u2192 external payment gateway`\n\n`checkout-svc` and `payment-svc` degraded without firing an error alert because their dominant symptom was latency, not a high enough counted error rate.\n\n## Ranked, falsifiable hypotheses\n\n### 1. `payment-svc` timeout configuration change caused the incident by admitting slow external payment-gateway calls\n**Confidence: high**\n\n**Claim:** Config change `cfg-77` increased `payment-svc`\u2019s external gateway timeout from **400 ms to 4000 ms** at **02:07:20Z**. The external payment gateway was slow (~3.8 s), and the new timeout allowed those calls to occupy `payment-svc`/`checkout-svc` capacity rather than fail promptly. `checkout-svc` retries amplified the work; then `web-bff` waited on checkout and exceeded its own request budget, causing near-global BFF failures.\n\n**Evidence**\n- The only correlated change was:\n  - `payment-svc`, `cfg-77`, **02:07:20Z**: timeout raised **400 ms \u2192 4000 ms**.\n- Exactly at **02:08:00Z**:\n  - `payment-svc` p50: **120 ms \u2192 1080 ms**, p99: **400 ms \u2192 3600 ms**.\n  - `checkout-svc` p50: **190 ms \u2192 1150 ms**, p99: **660 ms \u2192 3860 ms**.\n  - `web-bff` p99: **880 ms \u2192 8000 ms**, errors: **~0.3% \u2192 98%**.\n- `payment-svc` logs repeatedly report: **\u201cpayment gateway call took 3800ms, within configured timeout of 4000ms\u201d**.\n- A trace at 02:08:15 shows the only failed downstream span was `payment-svc` at **3600 ms**; auth, catalog, cart, order, search, pricing, and inventory all completed successfully.\n- `checkout-svc` was already reporting elevated queue depth and retry attempts before the full failure, consistent with slow payment calls tying up capacity.\n\n**Falsification query/tool call:**  \n`functions.query_logs(service=\"payment-svc\", contains=\"gateway call took\", since_ts=\"2026-08-14T02:08:00Z\", until_ts=\"2026-08-14T02:10:00Z\", limit=50)`\n\n**Would kill this hypothesis if:** those logs do **not** show a large volume of multi-second gateway calls near the new 4 s timeout, or they predate `cfg-77` at the same rate/latency.\n\n---\n\n### 2. `web-bff` has a fan-out / deadline-isolation failure: it waits for slow checkout on general requests\n**Confidence: medium-high; likely the propagation mechanism rather than the initiating fault**\n\n**Claim:** `web-bff` invokes `checkout-svc` in the same request fan-out as auth/catalog/cart and treats the slow checkout dependency as required. Once checkout became slow, it held requests until ~8 s and returned errors for nearly all gateway traffic, instead of isolating checkout or returning partial/non-checkout responses.\n\n**Evidence**\n- Distributed traces show all of `auth-svc`, `catalog-svc`, and `cart-svc` succeeding quickly while `checkout-svc` is the slow dependency.\n- In the same trace:\n  - `checkout-svc` completes around **1150 ms** on one request and `payment-svc` can take **3600 ms** on another;\n  - `web-bff` nevertheless runs for **8000 ms** and fails.\n- `web-bff` error rate reaches 98% even though its direct dependencies except checkout are healthy.\n- `edge-gateway` mirrors `web-bff` exactly, making it an affected caller rather than origin.\n\n**Falsification query/tool call:**  \n`functions.get_traces(service=\"web-bff\", since_ts=\"2026-08-14T02:08:00Z\", until_ts=\"2026-08-14T02:10:30Z\", limit=20)`\n\n**Would kill this hypothesis if:** sampled failed BFF traces show checkout was not called, completed promptly, or another dependency accounts for the dominant duration/error in the majority of failed requests.\n\n---\n\n### 3. External payment gateway latency/outage independently initiated the slow-call condition\n**Confidence: medium**\n\n**Claim:** The underlying external dependency slowed or became unreliable around 02:08. The `payment-svc` timeout increase converted that external slowness into a capacity/latency incident instead of rapid bounded failures.\n\n**Evidence**\n- `payment-svc` logs explicitly identify payment-gateway calls taking **3800 ms**.\n- The change itself cannot create external gateway latency; it explains why the latency was admitted and propagated.\n- Before the config change, the observed `payment-svc` p99 was **400 ms**, matching the old timeout. Afterward it clusters at **3600 ms**, close to the reported 3.8 s gateway duration.\n\n**Falsification query/tool call:**  \n`functions.query_logs(service=\"payment-svc\", contains=\"payment gateway call took\", since_ts=\"2026-08-14T02:07:20Z\", until_ts=\"2026-08-14T02:10:00Z\", limit=50)`\n\n**Would kill this hypothesis if:** the logs show the multi-second durations are not attributable to the external payment gateway (for example, local queueing/internal work only), or gateway calls are fast during the incident.\n\n---\n\n## Rejected origin candidates\n\n- **`auth-svc`: rejected.** No latency, error-rate, or traffic anomaly at 02:08; it is successful in failing BFF traces.\n- **`catalog-svc`: rejected.** Normal metrics and successful trace spans; `search-svc` also normal.\n- **`cart-svc`: rejected.** Normal metrics and successful trace spans; both `pricing-svc` and `inventory-svc` normal.\n- **`web-bff`: not the initiating fault.** It is the broad failure point, but there is no correlated deploy/config/commit, and traces identify its slow checkout branch. It remains important as the amplification/availability-design issue.\n- **`checkout-svc`: degraded intermediary, not the most likely original fault.** Its latency rises precisely with `payment-svc`; its retries and queueing likely amplify the impact.\n\n## Most likely root cause\n\nA **payment-svc configuration change (`cfg-77`) at 02:07:20Z raised the external payment timeout from 400 ms to 4000 ms**. When the external payment gateway began taking roughly 3.8 seconds, the new timeout allowed calls to remain in flight, producing `payment-svc` and `checkout-svc` queueing/retries. `web-bff` then incorporated the degraded checkout path into broad request handling, resulting in 8-second requests and 98% user-visible errors at `edge-gateway` and `web-bff`.",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986714,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 1704,
+    "prompt_tokens": 56842,
+    "total_tokens": 58546,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 5576,
+      "cached_tokens": 51263,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

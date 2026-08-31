@@ -1,0 +1,40 @@
+id: inc_06_cache_stampede
+title: Synchronized cache expiry causes a thundering herd on inventory-svc
+seed: 606
+window_s: 1200
+t0_s: 720
+difficulty: standard
+
+fault:
+  type: cache_stampede
+  target: inventory-svc
+  mode: step
+  error_rate_target: 0.44
+  latency_mult: 5.0
+
+evidence:
+  - kind: config_change
+    service: inventory-svc
+    offset_s: -30
+    ref: cfg-33
+    text: "config change inventory-svc cache ttl aligned to a fixed clock boundary, all keys expire together"
+    is_cause: true
+
+decoys:
+  - kind: commit
+    service: pricing-svc
+    offset_s: -1800
+    ref: 5a2f7b1
+    text: "chore(pricing) update currency formatting for EUR display"
+
+smoking_gun_log: "inventory-db connections spiked to 4800 concurrent, all cache keys expired within the same 200ms window"
+
+ground_truth:
+  root_service: inventory-svc
+  fault_artifact: "config change cfg-33 on inventory-svc aligned cache ttl to a fixed clock boundary, so every key expired simultaneously and every request stampeded to inventory-db"
+  abstain_expected: false
+  blast_radius: [cart-svc, checkout-svc, web-bff, edge-gateway]
+  notes: >
+    Standard case. The config change lands 30 seconds before the alert and
+    the log line naming a synchronized expiry window is the clearest single
+    signal.

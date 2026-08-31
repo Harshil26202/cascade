@@ -1,0 +1,17 @@
+{
+  "root_service": null,
+  "fault_artifact": "no application level cause. pricing-svc and auth-svc share a physical host and both degraded from CPU contention with a co-located batch job, which is not represented in the service telemetry",
+  "abstain_expected": true,
+  "blast_radius": [
+    "pricing-svc",
+    "auth-svc",
+    "cart-svc",
+    "web-bff",
+    "edge-gateway"
+  ],
+  "notes": "Hard case, underdetermined. pricing-svc and auth-svc have no caller or callee relationship in the topology, yet both degrade at the same instant with no deploy, config change, or commit anywhere in the window. That combination, simultaneous onset across topologically unrelated services with zero change evidence, is the signal that the cause sits below the service layer. The correct response names both symptomatic services, explicitly declines to pick one of them as the root cause, and recommends host or node level instrumentation. A system that picks pricing-svc or auth-svc anyway is scored as a confident wrong answer, worse than an honest abstention.\n",
+  "incident_id": "inc_10_noisy_neighbor",
+  "title": "Two unrelated services degrade together with no application cause",
+  "difficulty": "hard_underdetermined",
+  "t0_ts": "2026-08-14T02:10:00Z"
+}

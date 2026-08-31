@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7Hc7fzAweBikGmphB3eiN1V2OOe",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h3\",\"verdict\":\"survive\",\"evidence\":[{\"type\":\"trace\",\"service\":\"cart-svc\",\"ts\":\"2026-08-14 02:10:15\",\"span_id\":\"sp-2b968190\",\"trace_id\":\"trc-989831b854b0\",\"parent_span_id\":\"sp-ea4df5c0\",\"duration_ms\":162,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"pricing-svc\",\"ts\":\"2026-08-14 02:10:15\",\"span_id\":\"sp-433c8b01\",\"trace_id\":\"trc-989831b854b0\",\"parent_span_id\":\"sp-2b968190\",\"duration_ms\":360,\"status\":\"error\"},{\"type\":\"trace\",\"service\":\"inventory-svc\",\"ts\":\"2026-08-14 02:10:15\",\"span_id\":\"sp-51d14510\",\"trace_id\":\"trc-989831b854b0\",\"parent_span_id\":\"sp-2b968190\",\"duration_ms\":30,\"status\":\"ok\"}],\"explanation\":\"The queried trace has a successful cart-svc span with direct child dependency evidence matching the predicted split: pricing-svc is erroring and slow (360 ms), while inventory-svc is healthy and fast (30 ms). The retrieved trace contains no cart-svc-internal error span for this call, so it supports cart-svc being affected by the pricing dependency rather than originating this sampled failure. The trace itself does not expose individual retry or circuit-breaker events, but it does not falsify the downstream-amplifier claim.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986608,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 718,
+    "prompt_tokens": 16160,
+    "total_tokens": 16878,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 372,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 16157,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

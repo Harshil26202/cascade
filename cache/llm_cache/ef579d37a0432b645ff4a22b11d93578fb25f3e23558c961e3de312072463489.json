@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-4f5d16e7-c465-4c50-bcbc-98ab3b42da9d",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"id\": \"h1\",\n  \"verdict\": \"insufficient_evidence\",\n  \"evidence\": [],\n  \"explanation\": \"The available data consists of latency, error rate, and request per second metrics for catalog-svc, as well as alert records indicating an error_rate_breach for several services at 02:09:10Z. While the metrics show a spike in error rate for catalog-svc around that time, there are no log entries, request IDs, or message details to directly attribute the cause or confirm the nature of the incident. Therefore, the evidence is insufficient to determine whether the service survived or was killed.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning": "We need to produce JSON with fields: id, verdict, evidence (list of objects with type, service, ts, request_id, message), explanation.\n\nBut we have no logs; only metric and alerts data. Evidence must be something we actually retrieved above. The evidence items must be logs, but we have no logs. Could we use metric rows as evidence? The schema expects type \"log\". But we must match shape; each evidence item must be something we actually retrieved. We have metric rows, which are not logs. Could we set type \"metric\"? The instruction says evidence must be something you actually retrieved above. It doesn't enforce type value. It says each item must be something you actually retrieved above. So we could include metric rows as evidence, with type \"metric\". The schema expects \"type\": \"log\", \"service\": \"...\", \"ts\": \"...\", \"request_id\": \"...\", \"message\": \"...\". That's strict? The prompt says \"Respond with a JSON object matching this shape.\" The shape includes those fields. So we must include those fields. But we don't have request_id or message. Could we fabricate? That would not be something we retrieved. So maybe we should answer verdict \"insufficient_evidence\" and provide empty evidence list? But shape requires evidence list, could be empty? It says evidence: [{\"type\": \"log\", ...}] but maybe empty list is allowed. But \"Every item in evidence must be something you actually retrieved above.\" If list empty, condition vacuously true. So we can give empty evidence list and verdict insufficient_evidence.\n\nThus produce JSON with id \"h1\", verdict \"insufficient_evidence\", evidence [], explanation paragraph.\n\nLet's do that."
+      }
+    }
+  ],
+  "created": 1788192431,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9241e9962b",
+  "usage": {
+    "completion_tokens": 490,
+    "prompt_tokens": 1079,
+    "total_tokens": 1569,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 347,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.368068709,
+    "prompt_time": 0.05007559,
+    "completion_time": 1.026268168,
+    "total_time": 1.076343758
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c965qpe4gsvy5fb0ktttzs",
+    "seed": 1251041039
+  }
+}

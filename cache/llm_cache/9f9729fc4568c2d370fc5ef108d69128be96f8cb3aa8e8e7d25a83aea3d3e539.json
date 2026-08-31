@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-c75d0660-608f-4486-9c15-3c5647d42fb1",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_308e7b4e-4192-4669-b027-8abf19a506f1",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T01:45:00Z\",\"until_ts\":\"2026-08-14T02:15:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to narrow metric query. Let's get per minute maybe? The tool likely returns time series. We can limit maybe by specifying bucket? Not sure. Let's try limit? Not in spec. Could use since and until narrower. Let's get 01:45 to 02:15."
+      }
+    }
+  ],
+  "created": 1788191149,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9d1f936695",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1179,
+    "total_tokens": 1292,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 59,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.30973717,
+    "prompt_time": 0.055721526,
+    "completion_time": 0.238848693,
+    "total_time": 0.294570219
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c7z2xzedwrsyjevfnrv5pj",
+    "seed": 2025572665
+  }
+}

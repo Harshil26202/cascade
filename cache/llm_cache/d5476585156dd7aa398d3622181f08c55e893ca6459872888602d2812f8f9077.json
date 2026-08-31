@@ -1,0 +1,65 @@
+{
+  "id": "chatcmpl-32d63624-d8a9-4679-8f87-34235b61bf59",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_da86929c-1f60-4b83-bc51-614984317f49",
+            "function": {
+              "arguments": "{\"service\":\"web-bff\",\"since_ts\":\"2026-08-14T02:08:00Z\",\"until_ts\":\"2026-08-14T02:09:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to run get_metric for web-bff in that window."
+      }
+    }
+  ],
+  "created": 1788193741,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_02b0d31eca",
+  "usage": {
+    "completion_tokens": 84,
+    "prompt_tokens": 863,
+    "total_tokens": 947,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 15,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 512,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.307650097,
+    "prompt_time": 0.033788088,
+    "completion_time": 0.176208648,
+    "total_time": 0.209996736
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1cae6ejeywsxdj2rpw2savy",
+    "seed": 1178258400
+  }
+}

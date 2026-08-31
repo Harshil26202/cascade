@@ -1,0 +1,14 @@
+[
+  {
+    "service": "search-svc",
+    "deploy_id": "dep-b81a",
+    "text": "deploy dep-b81a update search relevance weights, no functional change",
+    "ts": "2026-08-14T02:04:00Z"
+  },
+  {
+    "service": "catalog-svc",
+    "deploy_id": "dep-7a31",
+    "text": "deploy dep-7a31 rollout of 4f1a9c2 to catalog-svc production, canary skipped",
+    "ts": "2026-08-14T02:08:35Z"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7ERi4bygMw8cOVEk2CfMkWBsg1a",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h3\",\"verdict\":\"killed\",\"evidence\":[{\"type\":\"trace\",\"service\":\"web-bff\",\"ts\":\"2026-08-14T02:09:00Z\",\"trace_id\":\"trc-1948ddc204af\",\"span_id\":\"sp-5732fe5d\",\"status\":\"error\",\"duration_ms\":1014},{\"type\":\"trace\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:00Z\",\"trace_id\":\"trc-1948ddc204af\",\"span_id\":\"sp-2a59d161\",\"parent_span_id\":\"sp-5732fe5d\",\"status\":\"ok\",\"duration_ms\":122},{\"type\":\"trace\",\"service\":\"web-bff\",\"ts\":\"2026-08-14T02:09:30Z\",\"trace_id\":\"trc-6e11a0c19a1a\",\"span_id\":\"sp-b0ed0c42\",\"status\":\"ok\",\"duration_ms\":297},{\"type\":\"trace\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:30Z\",\"trace_id\":\"trc-6e11a0c19a1a\",\"span_id\":\"sp-3355385b\",\"parent_span_id\":\"sp-b0ed0c42\",\"status\":\"error\",\"duration_ms\":488},{\"type\":\"metric\",\"service\":\"web-bff\",\"ts\":\"2026-08-14T02:09:00Z\",\"latency_p50_ms\":297.4,\"latency_p99_ms\":1013.6,\"error_rate\":0.273,\"rps\":380.1},{\"type\":\"metric\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:00Z\",\"latency_p50_ms\":122,\"latency_p99_ms\":488,\"error_rate\":0.5197,\"rps\":130.2}],\"explanation\":\"The services\u2019 metric steps are simultaneous at 2026-08-14T02:09:00Z, but the trace evidence directly falsifies the claimed propagation-only behavior: trace trc-1948ddc204af has an errored web-bff span (sp-5732fe5d, 1014 ms) while its direct catalog-svc child span (sp-2a59d161) completed successfully (122 ms). Conversely, trc-6e11a0c19a1a shows web-bff succeeding despite an errored catalog-svc child. Thus web-bff errors are not exclusively explained by failed catalog spans.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986411,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 659,
+    "prompt_tokens": 12302,
+    "total_tokens": 12961,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 106,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 12299,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

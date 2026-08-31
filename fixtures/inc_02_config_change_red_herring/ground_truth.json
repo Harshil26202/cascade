@@ -1,0 +1,15 @@
+{
+  "root_service": "auth-svc",
+  "fault_artifact": "config change cfg-12 on auth-svc dropped jwt_ttl from 3600s to 30s, ten minutes before symptoms",
+  "abstain_expected": false,
+  "blast_radius": [
+    "web-bff",
+    "edge-gateway",
+    "checkout-svc"
+  ],
+  "notes": "Hard case, red herring. An unrelated deploy to web-bff lands 18 seconds before the first alert and looks like the obvious cause by recency, but its diff is a harmless copy change and web-bff is a downstream symptom, not the origin. The real cause is a config change to auth-svc ten minutes earlier, evidenced by the token expiry log line and by auth-svc being upstream of every alerting service in the call graph.\n",
+  "incident_id": "inc_02_config_change_red_herring",
+  "title": "JWT ttl config change on auth-svc, decoy deploy lands seconds before the alert",
+  "difficulty": "hard_red_herring",
+  "t0_ts": "2026-08-14T02:10:00Z"
+}

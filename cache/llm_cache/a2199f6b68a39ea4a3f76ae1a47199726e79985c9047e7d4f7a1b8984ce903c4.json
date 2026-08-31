@@ -1,0 +1,65 @@
+{
+  "id": "chatcmpl-f4b8016e-f470-4c7d-ba61-dc1952b596b7",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_cb169a1b-48e9-41a4-aee1-b090259a7054",
+            "function": {
+              "arguments": "{\"service\":\"edge-gateway\",\"since_ts\":\"2026-08-14T01:50:00Z\",\"until_ts\":\"2026-08-14T02:20:00Z\"}",
+              "name": "get_deploys"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "The tool says \"0 rows, all too large to display, narrow your query\". Means there are no config changes? Or the result set is too large to display? It says 0 rows, all too large to display, narrow your query. That seems contradictory. Possibly the system expects we need to narrow by service? Already gave service. Maybe need to include limit? Or maybe need to query deploys instead. The hypothesis includes config change or deployment. So we should also query get_deploys for edge-gateway in same window.\n\n"
+      }
+    }
+  ],
+  "created": 1788192664,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_6dedd2be22",
+  "usage": {
+    "completion_tokens": 169,
+    "prompt_tokens": 1115,
+    "total_tokens": 1284,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 110,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 512,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.158836534,
+    "prompt_time": 0.091658855,
+    "completion_time": 1.234430325,
+    "total_time": 1.3260891799999999
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c9d97qezhtdyh7r0ndakmk",
+    "seed": 139021253
+  }
+}

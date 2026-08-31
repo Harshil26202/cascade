@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7LiMuoLJ8QVHRv784J7TMFfuJeM",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "## Triage conclusion\n\nThe user-suggested `search-svc` origin is **not supported** by the available metrics. `search-svc` remained near baseline during the incident (roughly 45 ms p50 / 180 ms p99 and ~0.4% errors), despite its 02:04 deploy. Its error logs primarily describe cancellations/failures propagated from `catalog-svc`, not intrinsic search failures.\n\nThe strongest evidence points to a **bad `catalog-svc` deployment at 02:08:35Z**. The incident begins at 02:09:00Z, with `catalog-svc` erroring at ~52%, followed by propagated `web-bff` and `edge-gateway` errors (~27% each).\n\n## Blast-radius assessment\n\n| Service | Observed condition | Assessment |\n|---|---:|---|\n| `catalog-svc` | ~52% errors beginning 02:09; p50 80\u2192122 ms, p99 320\u2192488 ms; RPS 220\u2192130 | Directly failing; primary affected service |\n| `web-bff` | ~27% errors beginning 02:09; latency increased | Downstream propagation / aggregation failure |\n| `edge-gateway` | ~27% errors beginning 02:09; latency increased | Downstream propagation |\n| `search-svc` | No material metric degradation | Healthy direct dependency; not evidenced as origin |\n| `auth-svc` | Metrics stayed healthy | Receives abandoned/cancelled calls from `web-bff`; not root cause |\n| `cart-svc` | Metrics stayed healthy | Receives propagated abandoned/cancelled calls; not root cause |\n| `checkout-svc` | Metrics stayed healthy | Receives propagated abandoned/cancelled calls; not root cause |\n\nAlthough `auth-svc`, `cart-svc`, and `checkout-svc` emitted sampled errors, their raw service metrics did not degrade. The log signatures\u2014timeouts, resets, and circuit-breaker messages with `web-bff` as upstream\u2014are consistent with request cancellation/propagation, rather than independent service failure.\n\n## Ranked, falsifiable hypotheses\n\n### 1. `catalog-svc` deployment `dep-7a31` introduced an unhandled null dereference in discount-badge formatting\n**Confidence: High**\n\n**Mechanism**\n- `catalog-svc` deployed commit `4f1a9c2` at **02:08:35Z**, with canary skipped.\n- The commit explicitly states: *\u201cadd discount badge, read `promo.price` without null check.\u201d*\n- At **02:09:00Z**, catalog errors jumped from ~0.2% to ~52%.\n- Error logs immediately show:  \n  `TypeError: cannot read price of undefined at formatDiscountBadge (promo.price null)`.\n- This directly explains catalog 5xxs and the downstream `web-bff`/`edge-gateway` error surge.\n- The elevated latency and circuit-breaker activity are likely amplification after the application exception, retries, and failed request fan-out.\n\n**Specific falsification query**\n```json\nfunctions.query_logs({\n  \"service\": \"catalog-svc\",\n  \"level\": \"ERROR\",\n  \"contains\": \"TypeError: cannot read price of undefined at formatDiscountBadge\",\n  \"since_ts\": \"2026-08-14T02:09:00Z\",\n  \"until_ts\": \"2026-08-14T02:11:00Z\",\n  \"limit\": 50\n})\n```\n\n**What would kill it:** If these exceptions are absent or rare relative to catalog\u2019s 52% failure volume, or predate deployment at similar volume, this cannot be the primary cause.\n\n---\n\n### 2. `catalog-svc`\u2019s failure/retry behavior amplified the bad release into broader latency and edge errors\n**Confidence: Medium**\n\n**Mechanism**\n- `catalog-svc` has one retry configured against `search-svc`.\n- After the deploy, catalog logs include repeated retries, timeouts, and circuit breaker opens.\n- `web-bff` has one retry and waits on multiple dependencies, so catalog failures can turn into expensive aggregation failures; observed web p99 rose from 880 ms to ~1,014 ms.\n- `edge-gateway` errors mirror `web-bff`, consistent with simple downstream propagation.\n- The fact that healthy downstream dependencies (`auth`, `cart`, `checkout`) produce cancellation-like logs supports a web request fan-out/cancellation side effect rather than their own faults.\n\n**Specific falsification query**\n```json\nfunctions.get_traces({\n  \"service\": \"web-bff\",\n  \"since_ts\": \"2026-08-14T02:09:00Z\",\n  \"until_ts\": \"2026-08-14T02:10:00Z\",\n  \"limit\": 20\n})\n```\n\n**What would kill it:** If failed `web-bff` traces show catalog succeeding normally and most time is instead spent failing in another dependency or within `web-bff` before catalog is called, catalog-driven propagation is not the explanation for the edge/web impact.\n\n---\n\n### 3. `search-svc`\u2019s 02:04 deployment caused catalog failures\n**Confidence: Low; currently contradicted**\n\n**Mechanism proposed**\n- `search-svc` deployed relevance-weight changes at 02:04, before catalog\u2019s failure event.\n- Since catalog calls search, a search regression could theoretically be surfaced only by catalog.\n\n**Contrary evidence**\n- Search raw metrics remained stable through 02:09: no latency or error-rate step change.\n- Search\u2019s logged 5xx-related messages are dominated by client-side cancellation/proxy language (`connection reset by peer`, `upstream returned 500/503`), with `catalog-svc` listed as upstream.\n- The failure onset aligns tightly with the catalog deployment, not the search deployment.\n- Catalog\u2019s actual application exception names the newly released badge code and null `promo.price`.\n\n**Specific falsification query**\n```json\nfunctions.get_metric({\n  \"service\": \"search-svc\",\n  \"since_ts\": \"2026-08-14T02:03:30Z\",\n  \"until_ts\": \"2026-08-14T02:10:00Z\"\n})\n```\n\n**What would kill it:** Stable search latency and error rate across 02:04 and 02:09\u2014as currently observed\u2014eliminate search as the primary origin. Conversely, a hidden error/latency step at 02:04 would warrant revisiting it.\n\n## Recommended immediate action\n\n1. **Rollback `catalog-svc` deploy `dep-7a31` / commit `4f1a9c2`** or disable the discount-badge code path.\n2. Confirm recovery by watching catalog exceptions and its error rate first, then `web-bff` and `edge-gateway`.\n3. Add a null guard and test cases for missing/null `promo.price`.\n4. Investigate why the catalog rollout\u2019s **canary was skipped**, since the failure is strongly release-correlated.",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986862,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 1476,
+    "prompt_tokens": 46261,
+    "total_tokens": 47737,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 16505,
+      "cached_tokens": 29753,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

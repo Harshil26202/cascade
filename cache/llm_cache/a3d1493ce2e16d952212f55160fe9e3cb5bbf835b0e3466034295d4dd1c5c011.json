@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7KKm4mFb1rzTCGzpR7FIqBIks8Q",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h3\",\"verdict\":\"survive\",\"evidence\":[{\"type\":\"trace\",\"service\":\"web-bff\",\"ts\":\"2026-08-14 02:08:00\",\"trace_id\":\"trc-b499247987f1\",\"span_id\":\"sp-c16ebe6d\",\"duration_ms\":8000,\"status\":\"error\"},{\"type\":\"trace\",\"service\":\"checkout-svc\",\"ts\":\"2026-08-14 02:08:00\",\"trace_id\":\"trc-b499247987f1\",\"span_id\":\"sp-803a58d1\",\"duration_ms\":1150,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"payment-svc\",\"ts\":\"2026-08-14 02:08:00\",\"trace_id\":\"trc-b499247987f1\",\"span_id\":\"sp-42666866\",\"duration_ms\":1080,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"auth-svc\",\"ts\":\"2026-08-14 02:08:00\",\"trace_id\":\"trc-b499247987f1\",\"span_id\":\"sp-7fe968f9\",\"duration_ms\":18,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14 02:08:00\",\"trace_id\":\"trc-b499247987f1\",\"span_id\":\"sp-324a3901\",\"duration_ms\":80,\"status\":\"ok\"},{\"type\":\"trace\",\"service\":\"cart-svc\",\"ts\":\"2026-08-14 02:08:00\",\"trace_id\":\"trc-b499247987f1\",\"span_id\":\"sp-6f09fd49\",\"duration_ms\":70,\"status\":\"ok\"},{\"type\":\"metric\",\"service\":\"web-bff\",\"ts\":\"2026-08-14 02:08:00\",\"latency_p99_ms\":8000.4,\"error_rate\":0.98,\"rps\":377.8}],\"explanation\":\"The retrieved trace directly satisfies the falsification query's expected pattern: web-bff fails at exactly 8,000 ms, while each direct downstream branch succeeds much sooner\u2014auth in 18 ms, catalog in 80 ms, cart in 70 ms, and even the comparatively slow checkout/payment path in 1,150/1,080 ms. The contemporaneous web-bff metric shows p99 latency of 8,000.4 ms and a 98% error rate at sustained traffic, supporting a web-bff-level timeout/amplification effect rather than failure of auth, catalog, cart, checkout, or payment in this request.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986776,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 868,
+    "prompt_tokens": 6665,
+    "total_tokens": 7533,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 314,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 6662,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

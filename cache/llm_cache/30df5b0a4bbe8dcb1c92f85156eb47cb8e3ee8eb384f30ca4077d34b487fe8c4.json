@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-56b5caea-b8de-42f8-bdcc-4a7424f4b8be",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_7d0192c4-cc6b-4408-a2dc-fb2263b66c5c",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:06:00Z\",\"until_ts\":\"2026-08-14T02:07:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to produce hypotheses with falsification queries. We have limited calls left (budget ~5-7). Already used get_alerts, get_deploys, attempted get_metric (failed due to large), query_logs (failed). We need to narrow metric queries to specific bucket (maybe per minute). The get_metric likely returns time series; we need to narrow further maybe by specifying bucket granularity? Not possible. Could use get_metric with narrower window like 2 minutes. Let's try for catalog-svc 02:06-02:07."
+      }
+    }
+  ],
+  "created": 1788192059,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_5082008e34",
+  "usage": {
+    "completion_tokens": 166,
+    "prompt_tokens": 1990,
+    "total_tokens": 2156,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 112,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.283147049,
+    "prompt_time": 0.112782892,
+    "completion_time": 0.360992132,
+    "total_time": 0.473775024
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8tvc4e0bbdhqrk619y98e",
+    "seed": 138406505
+  }
+}

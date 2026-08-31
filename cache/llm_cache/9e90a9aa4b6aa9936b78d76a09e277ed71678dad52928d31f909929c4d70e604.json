@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-32731a3e-775c-4397-bd86-16c4187fd335",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_8ee2a47c-4aaf-4849-8487-aafcdd12680c",
+            "function": {
+              "arguments": "{}",
+              "name": "get_alerts"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to investigate. First get alerts."
+      }
+    }
+  ],
+  "created": 1788191148,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a09bde29de",
+  "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 910,
+    "total_tokens": 940,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 10,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.046113567,
+    "prompt_time": 0.041686215,
+    "completion_time": 0.063993399,
+    "total_time": 0.105679614
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c7z1x7evda539nhqp61pxp",
+    "seed": 375459076
+  }
+}

@@ -1,0 +1,38 @@
+id: inc_07_cert_expiry
+title: Internal TLS certificate expires on the checkout-svc to payment-svc link
+seed: 707
+window_s: 1200
+t0_s: 480
+difficulty: hard_no_change_evidence
+
+fault:
+  type: cert_expiry
+  target: checkout-svc
+  mode: step
+  error_rate_target: 0.5
+  latency_mult: 1.3
+
+evidence: []
+
+decoys:
+  - kind: deploy
+    service: order-svc
+    offset_s: -3000
+    ref: dep-6611
+    text: "deploy dep-6611 order-svc, add gift wrap line item, unrelated and 50 minutes old"
+
+smoking_gun_log: "x509: certificate has expired, not valid after 2026-08-14T02:08:00Z, calling payment-svc"
+
+ground_truth:
+  root_service: checkout-svc
+  fault_artifact: "the internal TLS certificate used by checkout-svc to call payment-svc expired at t0, a scheduled expiry with no matching deploy, config change, or commit"
+  abstain_expected: false
+  blast_radius: [web-bff, edge-gateway]
+  notes: >
+    Hard case with no change evidence. There is no deploy, config change, or
+    commit anywhere in the window that correlates with the incident, so a
+    heuristic that only ranks recent changes finds nothing useful and
+    either abstains wrongly or guesses the one unrelated old decoy deploy.
+    The correct diagnosis comes entirely from the certificate error text in
+    the logs and the fact that the failure is a clean instant step with no
+    ramp, which is inconsistent with an application bug.

@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-3a8bfb6a-aaca-4e2d-8b22-d5d43b077ba3",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_35c8886d-1f8e-402a-b654-f909f460190b",
+            "function": {
+              "arguments": "{}",
+              "name": "get_alerts"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "The metric shows error_rate 0.98, high latency, rps ~380. This matches expected. Need specific evidence of error_rate_breach alert? The hypothesis says \"triggering its error_rate_breach alert\". We have metric but need to confirm alert fired. Use get_alerts."
+      }
+    }
+  ],
+  "created": 1788193749,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_49bfac06f1",
+  "usage": {
+    "completion_tokens": 79,
+    "prompt_tokens": 1410,
+    "total_tokens": 1489,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 61,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.282395745,
+    "prompt_time": 0.095835686,
+    "completion_time": 0.165419112,
+    "total_time": 0.261254798
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1caee6sesqa285qb56e2aqt",
+    "seed": 1344175995
+  }
+}

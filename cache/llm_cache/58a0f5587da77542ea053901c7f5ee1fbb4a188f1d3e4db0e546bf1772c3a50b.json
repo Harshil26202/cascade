@@ -1,0 +1,87 @@
+{
+  "id": "chatcmpl-EI7JH1NseRlWxqqtsyJEgHlWFswqU",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_ZYNz26RVFlavOVxCOh9aSrpQ",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-b499247987f1\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_LzYfjOo6nsjv7kqIg3nZsl2m",
+            "function": {
+              "arguments": "{\"trace_id\": \"trc-fa7316cdea1d\"}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_MiVx2yNOagTgXNvy0Ch5Ix4V",
+            "function": {
+              "arguments": "{\"service\": \"payment-svc\", \"contains\": \"gateway call took\", \"since_ts\": \"2026-08-14T02:07:20Z\", \"until_ts\": \"2026-08-14T02:10:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_Qx1bToTI8riLFmldWJj6e5mh",
+            "function": {
+              "arguments": "{\"service\": \"web-bff\", \"contains\": \"checkout\", \"since_ts\": \"2026-08-14T02:07:20Z\", \"until_ts\": \"2026-08-14T02:10:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_22s1jBkoshSPzVwBLEVqvrPM",
+            "function": {
+              "arguments": "{\"service\": \"checkout-svc\", \"contains\": \"payment\", \"since_ts\": \"2026-08-14T02:07:20Z\", \"until_ts\": \"2026-08-14T02:10:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986711,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 242,
+    "prompt_tokens": 51266,
+    "total_tokens": 51508,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 25595,
+      "cached_tokens": 25668,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

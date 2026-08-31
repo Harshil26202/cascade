@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-f57ae7f1-6b5a-41de-aa6e-93457252c769",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_ac85d9cf-e3f3-41a2-a3a6-e97765b1df88",
+            "function": {
+              "arguments": "{}",
+              "name": "get_alerts"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have metric showing error_rate 0.98 constant across interval, confirming surge. Need specific log evidence of error cause. We have some error logs showing circuit breaker open, upstream errors. That is specific. Provide citation. Hypothesis: sudden surge in errors caused alert. Evidence supports. Provide citations: metric rows and logs. Should we also check alert list? Not required but could. Let's get alerts."
+      }
+    }
+  ],
+  "created": 1788193700,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c868cf1eaa",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1900,
+    "total_tokens": 1998,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 83,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.374220112,
+    "prompt_time": 0.453834703,
+    "completion_time": 0.207340069,
+    "total_time": 0.661174772
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1cacxxaey1bm9nqtbtydcyx",
+    "seed": 1688709398
+  }
+}

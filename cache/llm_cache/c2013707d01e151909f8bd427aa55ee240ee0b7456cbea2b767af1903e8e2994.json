@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-5d7c2a0d-9142-4335-bd01-ba3214820b91",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_693eb697-a1a5-44b5-a95f-3604a97037b1",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:08:30Z\",\"until_ts\":\"2026-08-14T02:15:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have metric data from 02:08:00 to 02:08:30, error_rate low (<0.003). Need up to 02:15:00. Let's request more rows."
+      }
+    }
+  ],
+  "created": 1788192596,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_6dedd2be22",
+  "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 1248,
+    "total_tokens": 1350,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 43,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.163916295,
+    "prompt_time": 0.137776795,
+    "completion_time": 0.218285162,
+    "total_time": 0.356061957
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c9b88heq6b1fj0p74tt5nz",
+    "seed": 1907120973
+  }
+}

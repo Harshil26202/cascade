@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-2ad4b1a4-7f06-41b1-a00e-b6eda996f539",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_e2ec5b68-b3af-4361-a93a-55f0ed9c5771",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:00:00Z\",\"until_ts\":\"2026-08-14T02:08:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to narrow. Perhaps get metric per minute? The tool likely returns time series; we need to limit maybe to error_rate metric. Let's try limit? Not sure. Could add maybe \"metric_type\"? Not in spec. Could narrow time window to before and after. Let's query 02:00-02:08 and 02:09-02:20 separately."
+      }
+    }
+  ],
+  "created": 1788192288,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e5b4e54fbb",
+  "usage": {
+    "completion_tokens": 136,
+    "prompt_tokens": 891,
+    "total_tokens": 1027,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 77,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.368090287,
+    "prompt_time": 0.23044156,
+    "completion_time": 0.28632306,
+    "total_time": 0.51676462
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c91v41etttpsfatth5e2ct",
+    "seed": 1468825286
+  }
+}

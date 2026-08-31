@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7Dy2VgKhszYWXJmB86IpTC5IaYt",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h1\",\"verdict\":\"survive\",\"evidence\":[{\"type\":\"log\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:02.744000Z\",\"request_id\":\"req-8fd6829ecb\",\"message\":\"TypeError: cannot read price of undefined at formatDiscountBadge (promo.price null)\"},{\"type\":\"log\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:06.682000Z\",\"request_id\":\"req-07e50d75af\",\"message\":\"TypeError: cannot read price of undefined at formatDiscountBadge (promo.price null)\"},{\"type\":\"log\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:10.405000Z\",\"request_id\":\"req-2c104ee19d\",\"message\":\"TypeError: cannot read price of undefined at formatDiscountBadge (promo.price null)\"},{\"type\":\"log\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:13.119000Z\",\"request_id\":\"req-57f03ef414\",\"message\":\"TypeError: cannot read price of undefined at formatDiscountBadge (promo.price null)\"}],\"explanation\":\"The hypothesis survives falsification: immediately after catalog-svc deployment dep-7a31 at 2026-08-14T02:08:35Z, catalog error metrics rose from 0.0020 at 02:08:50 to 0.5197 at 02:09:00, and the retrieved post-deploy ERROR sample is predominantly the new formatDiscountBadge exception. The retrieved deployment record identifies dep-7a31 as rollout of commit 4f1a9c2 at 02:08:35Z, while the retrieved commit record at 2026-08-14T01:57:00Z explicitly states that it reads promo.price without a null check. Pre-deploy logs from 02:07\u201302:09 contain transport/circuit-breaker errors and no retrieved formatDiscountBadge exception. The dependency graph retrieved shows web-bff calls catalog-svc and edge-gateway calls web-bff, supporting the stated propagation path.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986382,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 469,
+    "prompt_tokens": 11746,
+    "total_tokens": 12215,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 11743,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

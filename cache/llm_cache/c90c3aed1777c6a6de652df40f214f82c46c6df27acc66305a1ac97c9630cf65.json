@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-0f5b7f5a-5df8-44ea-8a9a-189de11f4b15",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_99515931-1e45-4d5a-b15f-d903474fb594",
+            "function": {
+              "arguments": "{\"service\":\"web-bff\",\"since_ts\":\"2026-08-14T02:08:00Z\",\"until_ts\":\"2026-08-14T02:11:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have metrics showing catalog-svc normal before 02:09 then spike error and latency. Edge-gateway similar spike at same time. Need also web-bff metrics."
+      }
+    }
+  ],
+  "created": 1788191057,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_96d96a151c",
+  "usage": {
+    "completion_tokens": 90,
+    "prompt_tokens": 4969,
+    "total_tokens": 5059,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 36,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.2784521,
+    "prompt_time": 0.244211351,
+    "completion_time": 0.191009988,
+    "total_time": 0.435221339
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c7w8s3e5xrmbf26j50j317",
+    "seed": 1690514488
+  }
+}

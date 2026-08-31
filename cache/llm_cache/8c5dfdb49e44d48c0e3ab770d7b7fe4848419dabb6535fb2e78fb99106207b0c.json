@@ -1,0 +1,111 @@
+{
+  "id": "chatcmpl-EI7GKFKSwkA6tAJtlYH9vpn87h0Qb",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_UARouiO4VYjaNO5CaTTaS5sg",
+            "function": {
+              "arguments": "{\"service\": \"pricing-svc\", \"level\": \"ERROR\", \"since_ts\": \"2026-08-14T02:09:30Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_w5bwmSo1TCD42f3tpPolYNyB",
+            "function": {
+              "arguments": "{\"service\": \"auth-svc\", \"level\": \"ERROR\", \"since_ts\": \"2026-08-14T02:09:30Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_CojJtpqN0dElx8LClWtidAWA",
+            "function": {
+              "arguments": "{\"service\": \"cart-svc\", \"level\": \"ERROR\", \"since_ts\": \"2026-08-14T02:09:30Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_BtlhOVlNlFttr7VH2hvTZkui",
+            "function": {
+              "arguments": "{\"service\": \"web-bff\", \"level\": \"ERROR\", \"since_ts\": \"2026-08-14T02:09:30Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_KbYDY1OIEl6glXiomjg0C9vE",
+            "function": {
+              "arguments": "{\"service\": \"edge-gateway\", \"since_ts\": \"2026-08-14T02:10:00Z\", \"until_ts\": \"2026-08-14T02:20:00Z\", \"limit\": 20}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_KycqeCV8f1rGS23Hoo3oUguN",
+            "function": {
+              "arguments": "{\"service\": \"search-svc\", \"since_ts\": \"2026-08-14T02:00:00Z\", \"until_ts\": \"2026-08-14T02:20:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_9eBcZMC1hjYGss3HQG6oIlIW",
+            "function": {
+              "arguments": "{\"service\": \"payment-svc\", \"since_ts\": \"2026-08-14T02:00:00Z\", \"until_ts\": \"2026-08-14T02:20:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_ezhPfjPxaRu8i7XvefppbzVs",
+            "function": {
+              "arguments": "{\"service\": \"order-svc\", \"since_ts\": \"2026-08-14T02:00:00Z\", \"until_ts\": \"2026-08-14T02:20:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986528,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 456,
+    "prompt_tokens": 33487,
+    "total_tokens": 33943,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 33484,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7MdupaLzIPEEKnPwaVSUPn2O1Nb",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h3\",\"verdict\":\"killed\",\"evidence\":[{\"type\":\"trace\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:15Z\",\"message\":\"trace_id=trc-aedb54b484f8 span_id=sp-249b2f73 is an error child span of web-bff; duration_ms=488, so it ended at 02:09:15.488Z.\"},{\"type\":\"trace\",\"service\":\"web-bff\",\"ts\":\"2026-08-14T02:09:15Z\",\"message\":\"trace_id=trc-aedb54b484f8 span_id=sp-ced0cbd3 is an error span; duration_ms=1014, so it ended at 02:09:16.014Z.\"},{\"type\":\"log\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:09:02.744000Z\",\"request_id\":\"req-8fd6829ecb\",\"message\":\"TypeError: cannot read price of undefined at formatDiscountBadge (promo.price null)\"}],\"explanation\":\"The sampled failing distributed trace contradicts web-bff being the independent origin: catalog-svc's error child span completed at 02:09:15.488Z, 526 ms before its web-bff parent error span completed at 02:09:16.014Z. Catalog-svc also emitted direct application exceptions during the incident window. Thus the retrieved evidence supports downstream catalog failure preceding and propagating into web-bff failure rather than web-bff timing out or aborting catalog independently.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986919,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 611,
+    "prompt_tokens": 9701,
+    "total_tokens": 10312,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 259,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 9698,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

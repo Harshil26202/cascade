@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7L6p70xezAk0GGhpC44UK9Tit3L",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"predicted_service\":\"edge-gateway\",\"abstained\":false,\"reasoning\":\"edge-gateway is the most likely root cause: it has a sustained, dense cluster of timeout, connection-reset, 5xx, and circuit-breaker failures while recording no upstream dependency, and web-bff errors consistently identify edge-gateway as their upstream. Failures then fan out through web-bff into checkout, cart, catalog, auth, and their downstream dependencies; checkout\u2019s higher error rate is therefore more consistent with amplified propagation than an originating failure.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986824,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 726,
+    "prompt_tokens": 7915,
+    "total_tokens": 8641,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 597,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 7912,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-fff7b0e5-23e5-4399-8f9c-dad2d1cbe63f",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_7056900a-9200-4462-91bc-040adc3913b7",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:00:00Z\",\"until_ts\":\"2026-08-14T02:15:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to get metric but need to narrow maybe bucket size? The tool returns per bucket latency and error rate history. Might need to limit time range further. Let's get from 02:00 to 02:10."
+      }
+    }
+  ],
+  "created": 1788190990,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_90620edd96",
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 1293,
+    "total_tokens": 1393,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 46,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.372557778,
+    "prompt_time": 0.09795006,
+    "completion_time": 0.208841201,
+    "total_time": 0.306791261
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c7t7a3e6m8zmkt5rfkqasx",
+    "seed": 815528293
+  }
+}

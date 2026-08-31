@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7KuYaVGlA1ygMfEKJcWLy6njT3i",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"predicted_service\":\"edge-gateway\",\"abstained\":false,\"reasoning\":\"edge-gateway is the most likely originating service: it is the only repeatedly failing alerted service with no named upstream dependency, while web-bff errors consistently identify edge-gateway as upstream and the broader failures fan out through web-bff, cart-svc, and inventory-svc. The much higher cart/inventory error rates are consistent with downstream amplification and circuit-breaker propagation rather than those services being the initial fault.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986812,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 1002,
+    "prompt_tokens": 7971,
+    "total_tokens": 8973,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 882,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 7968,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

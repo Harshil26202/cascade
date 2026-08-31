@@ -1,0 +1,48 @@
+id: inc_02_config_change_red_herring
+title: JWT ttl config change on auth-svc, decoy deploy lands seconds before the alert
+seed: 202
+window_s: 1200
+t0_s: 600
+difficulty: hard_red_herring
+
+fault:
+  type: config_change
+  target: auth-svc
+  mode: step
+  error_rate_target: 0.40
+  latency_mult: 1.6
+
+evidence:
+  - kind: config_change
+    service: auth-svc
+    offset_s: -600
+    ref: cfg-12
+    text: "config change auth-svc jwt_ttl reduced from 3600s to 30s"
+    is_cause: true
+
+decoys:
+  - kind: deploy
+    service: web-bff
+    offset_s: -18
+    ref: dep-d4e2
+    text: "deploy dep-d4e2 web-bff, copy update on the error pages, no logic change"
+  - kind: deploy
+    service: catalog-svc
+    offset_s: -900
+    ref: dep-9c01
+    text: "deploy dep-9c01 catalog-svc, add product review count to listing card"
+
+smoking_gun_log: "token expired 4s after issue, expected ttl 3600s got 30s, check auth config"
+
+ground_truth:
+  root_service: auth-svc
+  fault_artifact: "config change cfg-12 on auth-svc dropped jwt_ttl from 3600s to 30s, ten minutes before symptoms"
+  abstain_expected: false
+  blast_radius: [web-bff, edge-gateway, checkout-svc]
+  notes: >
+    Hard case, red herring. An unrelated deploy to web-bff lands 18 seconds
+    before the first alert and looks like the obvious cause by recency, but
+    its diff is a harmless copy change and web-bff is a downstream symptom,
+    not the origin. The real cause is a config change to auth-svc ten
+    minutes earlier, evidenced by the token expiry log line and by auth-svc
+    being upstream of every alerting service in the call graph.

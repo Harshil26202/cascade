@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-1c6dd1ae-12ca-434c-925a-93c21b44cb40",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_55f4160b-eccb-4416-abc3-25bccecef663",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T01:50:00Z\",\"until_ts\":\"2026-08-14T02:20:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have alerts for edge-gateway, web-bff, catalog-svc at same time 02:09:10. Deploys: search-svc at 02:04, catalog-svc at 02:08:35. Likely origin is catalog-svc deploy causing errors. Need to check metrics for catalog-svc latency/error rate. Also check edge-gateway logs maybe. Also check config changes. Let's get metrics for catalog-svc."
+      }
+    }
+  ],
+  "created": 1788192344,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_dee443f41b",
+  "usage": {
+    "completion_tokens": 147,
+    "prompt_tokens": 1744,
+    "total_tokens": 1891,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 93,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.314454569,
+    "prompt_time": 0.09419421,
+    "completion_time": 0.309421926,
+    "total_time": 0.403616136
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c93j4me36t551c643f6kme",
+    "seed": 1076363244
+  }
+}

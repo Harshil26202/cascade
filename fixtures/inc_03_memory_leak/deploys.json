@@ -1,0 +1,8 @@
+[
+  {
+    "service": "search-svc",
+    "deploy_id": "dep-2b7e",
+    "text": "deploy dep-2b7e rollout of 2b7e5a0 to search-svc production",
+    "ts": "2026-08-14T01:47:00Z"
+  }
+]

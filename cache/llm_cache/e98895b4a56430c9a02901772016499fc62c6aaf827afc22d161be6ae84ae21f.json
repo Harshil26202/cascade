@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-EI7EBYmaCP9oUATntotYqUuljllOA",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"id\":\"h2\",\"verdict\":\"survive\",\"evidence\":[{\"type\":\"deploy\",\"service\":\"search-svc\",\"ts\":\"2026-08-14T02:04:00Z\",\"message\":\"deploy dep-b81a update search relevance weights, no functional change\"},{\"type\":\"metric\",\"service\":\"search-svc\",\"ts\":\"2026-08-14 02:04:00\",\"message\":\"p50 latency 45.0 ms, p99 latency 180.0 ms, error rate 0.44%, RPS 152.8.\"},{\"type\":\"metric\",\"service\":\"search-svc\",\"ts\":\"2026-08-14 02:09:20\",\"message\":\"p50 latency 45.0 ms, p99 latency 180.0 ms, error rate 0.45%, RPS 150.9.\"},{\"type\":\"metric\",\"service\":\"search-svc\",\"ts\":\"2026-08-14 02:18:20\",\"message\":\"p50 latency 45.0 ms, p99 latency 180.0 ms, error rate 0.41%, RPS 149.7.\"},{\"type\":\"metric\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14 02:09:00\",\"message\":\"p50 latency 122.0 ms, p99 latency 488.0 ms, error rate 51.97%, RPS 130.2, versus its preceding baseline of 80/320 ms, approximately 0.2% errors, and approximately 220 RPS.\"},{\"type\":\"deploy\",\"service\":\"catalog-svc\",\"ts\":\"2026-08-14T02:08:35Z\",\"message\":\"deploy dep-7a31 rollout of 4f1a9c2 to catalog-svc production, canary skipped.\"}],\"explanation\":\"The falsification condition is not met: search-svc remained at its 45 ms p50 and 180 ms p99 latency baseline, with approximately 0.4% errors and approximately 150 RPS both immediately after the 02:04Z relevance-weights deployment and after the 02:09Z incident onset. In contrast, catalog-svc sharply degraded at 02:09:00Z, following its 02:08:35Z rollout. This supports ranking the search deployment as unlikely to be the initiating cause. The retrieved search-svc ERROR-log query returned no entries, so the specific cancellation/reset mechanism is not independently evidenced by logs here, but search-svc raw service metrics do not show a correlated degradation.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1787986395,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 671,
+    "prompt_tokens": 12427,
+    "total_tokens": 13098,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 127,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 12424,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

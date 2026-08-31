@@ -1,0 +1,30 @@
+[
+  {
+    "service": "search-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0305,
+    "fired_at": "2026-08-14T02:04:50Z"
+  },
+  {
+    "service": "catalog-svc",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0217,
+    "fired_at": "2026-08-14T02:08:20Z"
+  },
+  {
+    "service": "edge-gateway",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0205,
+    "fired_at": "2026-08-14T02:15:20Z"
+  },
+  {
+    "service": "edge-gateway",
+    "rule": "error_rate_breach",
+    "threshold": 0.02,
+    "observed_error_rate": 0.0206,
+    "fired_at": "2026-08-14T02:17:00Z"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-4afaf13a-536c-4e99-b6d5-eddcda9c70b5",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_92712aca-f9c4-43e9-97a2-bd14de5e9b54",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T02:08:35Z\",\"until_ts\":\"2026-08-14T02:10:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We need to narrow further, maybe request per minute? The tool likely returns aggregated data; we need to limit maybe to 5 minute intervals? Not sure. Could add limit? There's no limit param. Maybe we need to query a narrower window after deploy. Let's query 02:08:35 to 02:10."
+      }
+    }
+  ],
+  "created": 1788192294,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_dee443f41b",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 965,
+    "total_tokens": 1086,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 67,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 0.317222063,
+    "prompt_time": 0.055749425,
+    "completion_time": 0.256837325,
+    "total_time": 0.31258675
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c9214zea59w3fagpgg9kqn",
+    "seed": 1331927143
+  }
+}

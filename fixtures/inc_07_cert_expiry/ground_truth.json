@@ -1,0 +1,14 @@
+{
+  "root_service": "checkout-svc",
+  "fault_artifact": "the internal TLS certificate used by checkout-svc to call payment-svc expired at t0, a scheduled expiry with no matching deploy, config change, or commit",
+  "abstain_expected": false,
+  "blast_radius": [
+    "web-bff",
+    "edge-gateway"
+  ],
+  "notes": "Hard case with no change evidence. There is no deploy, config change, or commit anywhere in the window that correlates with the incident, so a heuristic that only ranks recent changes finds nothing useful and either abstains wrongly or guesses the one unrelated old decoy deploy. The correct diagnosis comes entirely from the certificate error text in the logs and the fact that the failure is a clean instant step with no ramp, which is inconsistent with an application bug.\n",
+  "incident_id": "inc_07_cert_expiry",
+  "title": "Internal TLS certificate expires on the checkout-svc to payment-svc link",
+  "difficulty": "hard_no_change_evidence",
+  "t0_ts": "2026-08-14T02:08:00Z"
+}

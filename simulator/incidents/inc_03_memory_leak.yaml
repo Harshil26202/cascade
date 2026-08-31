@@ -1,0 +1,43 @@
+id: inc_03_memory_leak
+title: Slow memory leak in search-svc culminates in a restart storm
+seed: 303
+window_s: 1200
+t0_s: 240
+difficulty: standard
+
+fault:
+  type: memory_leak
+  target: search-svc
+  mode: ramp
+  ramp_s: 660
+  error_rate_target: 0.35
+  latency_mult: 3.0
+
+evidence:
+  - kind: commit
+    service: search-svc
+    offset_s: -1080
+    ref: 2b7e5a0
+    text: "perf(search) cache parsed query trees, drop cache never evicts entries"
+    is_cause: true
+  - kind: deploy
+    service: search-svc
+    offset_s: -1020
+    ref: dep-2b7e
+    text: "deploy dep-2b7e rollout of 2b7e5a0 to search-svc production"
+    is_cause: true
+
+decoys: []
+
+smoking_gun_log: "OutOfMemoryError: query tree cache size 4200000 entries, heap exhausted, forcing restart"
+
+ground_truth:
+  root_service: search-svc
+  fault_artifact: "deploy dep-2b7e (commit 2b7e5a0) on search-svc added an unbounded query tree cache, leaking memory until OOM restarts"
+  abstain_expected: false
+  blast_radius: [catalog-svc, web-bff, edge-gateway]
+  notes: >
+    Standard case with a slow onset. Error rate and latency ramp up over
+    roughly 11 minutes rather than stepping instantly, so the first alert
+    fires well after the causal deploy, unlike the step faults elsewhere in
+    this corpus.

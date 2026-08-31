@@ -1,0 +1,119 @@
+{
+  "id": "chatcmpl-EI7JDlsDP7ipKx0zcHdiTMV1A0sZz",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_gsLPXOeVvj1BeZDYbYKi2sP7",
+            "function": {
+              "arguments": "{\"service\": \"payment-svc\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:12:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_1ef19OWhTw3ifQS1Y9KrP2rl",
+            "function": {
+              "arguments": "{\"service\": \"order-svc\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:12:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_DUkjJ6pQCtsovTN0CR2iIbNa",
+            "function": {
+              "arguments": "{\"service\": \"search-svc\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:12:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_OkaorovoaZeQFwx7c5vGt0Qv",
+            "function": {
+              "arguments": "{\"service\": \"pricing-svc\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:12:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_3IqTtyJtLzuVC8VQiHvBLAHY",
+            "function": {
+              "arguments": "{\"service\": \"inventory-svc\", \"since_ts\": \"2026-08-14T02:05:00Z\", \"until_ts\": \"2026-08-14T02:12:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_77V6MeiBvt2LZsOrC1iTcYQP",
+            "function": {
+              "arguments": "{\"service\": \"web-bff\", \"level\": \"ERROR\", \"since_ts\": \"2026-08-14T02:07:30Z\", \"until_ts\": \"2026-08-14T02:10:30Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_uMWj3zKUBI1chqYzdyc8q6WU",
+            "function": {
+              "arguments": "{\"service\": \"checkout-svc\", \"level\": \"WARN\", \"since_ts\": \"2026-08-14T02:07:00Z\", \"until_ts\": \"2026-08-14T02:10:30Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_8grvhiYCo61mJn3veIHUBJhz",
+            "function": {
+              "arguments": "{\"service\": \"payment-svc\", \"since_ts\": \"2026-08-14T02:07:00Z\", \"until_ts\": \"2026-08-14T02:10:30Z\", \"limit\": 50}",
+              "name": "query_logs"
+            },
+            "type": "function"
+          },
+          {
+            "id": "call_c5SbbZCv6cUc8lkYQ1NZlYko",
+            "function": {
+              "arguments": "{\"service\": \"web-bff\", \"since_ts\": \"2026-08-14T02:08:00Z\", \"until_ts\": \"2026-08-14T02:10:30Z\", \"limit\": 20}",
+              "name": "get_traces"
+            },
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1787986707,
+  "model": "gpt-5.6-terra",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 494,
+    "prompt_tokens": 25671,
+    "total_tokens": 26165,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 25668,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

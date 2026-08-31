@@ -1,0 +1,59 @@
+{
+  "id": "chatcmpl-b59f4f5f-0381-425c-8ebd-7350d4ecf96f",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "fc_010549fc-e139-4593-a5ee-1aee0d07122d",
+            "function": {
+              "arguments": "{\"service\":\"catalog-svc\",\"since_ts\":\"2026-08-14T01:50:00Z\",\"until_ts\":\"2026-08-14T02:30:00Z\"}",
+              "name": "get_metric"
+            },
+            "type": "function"
+          }
+        ],
+        "reasoning": "We have alerts at 2026-08-14T02:09:10Z for three services. Need to investigate origin. Use metrics to see latency/error trends. Also check deploys, config changes, commits around that time for candidate services. Also maybe traces to see where errors originate.\n\nFirst, get metrics for catalog-svc, search-svc, web-bff around window. Let's define window maybe 10 minutes before and after alert. Use since_ts = \"2026-08-14T01:50:00Z\", until_ts = \"2026-08-14T02:30:00Z\"."
+      }
+    }
+  ],
+  "created": 1788192033,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_bb691ea66b",
+  "usage": {
+    "completion_tokens": 198,
+    "prompt_tokens": 1255,
+    "total_tokens": 1453,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 129,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "compute_units": null,
+    "prompt_tokens_details": null,
+    "queue_time": 1.36642397,
+    "prompt_time": 0.079570753,
+    "completion_time": 0.416280372,
+    "total_time": 0.495851125
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m1c8t0hte3vb24xggzmv3wqt",
+    "seed": 397127140
+  }
+}
